@@ -107,6 +107,11 @@ import { GscClient, BingClient } from '@contentisking/seomcp';
 const gsc = new GscClient(oauth2ClientWithUserRefreshToken);
 ```
 
+**A real example: [SEO Audit](https://seoaudit.contentisking.guru).** Content is King's SEO, GEO and AEO audit web app uses seomcp as a library for 15 of its 55 checks: robots.txt and AI crawlers, llms.txt, structured data validation, hreflang, canonical, broken links, domain age, Wikidata entity, Common Crawl presence, real-user Core Web Vitals. The two most recent checks (December 2026) come from here:
+
+- **Sitemap URLs**: `checkUrlStatus` tests a sample of URLs spread across the whole sitemap and reports redirects and errors.
+- **Speed fixes**: `PageSpeedClient.analyze` reports the failed Lighthouse 13 insights, sorted by estimated savings.
+
 ## Status
 
 Maintained by [Content is King](https://contentisking.guru) **in our spare time**, with no support guarantees. Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).

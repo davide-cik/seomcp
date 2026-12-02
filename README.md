@@ -318,6 +318,11 @@ const bing = new BingClient({ apiKey: utente.bingApiKey });
 const stats = await bing.getQueryStats('https://www.esempio.it/');
 ```
 
+**Un esempio reale: [SEO Audit](https://seoaudit.contentisking.guru).** La web app di analisi SEO, GEO e AEO di Content is King usa seomcp come libreria per 15 dei suoi 55 controlli: robots.txt e crawler AI, llms.txt, validazione dei dati strutturati, hreflang, canonical, link rotti, età del dominio, entità su Wikidata, presenza in Common Crawl, Core Web Vitals reali. Gli ultimi due controlli aggiunti (dicembre 2026) vengono da qui:
+
+- **URL della sitemap**: con `checkUrlStatus` controlla un campione di URL distribuito su tutta la sitemap e segnala redirect ed errori.
+- **Correzioni di velocità**: con `PageSpeedClient.analyze` riporta gli insight di Lighthouse 13 non superati, ordinati per risparmio stimato.
+
 ## Stato del progetto e supporto
 
 `seomcp` è mantenuto da [Content is King](https://contentisking.guru) **nel tempo libero**, senza garanzie di supporto. Segnalazioni e pull request sono benvenute: leggi [CONTRIBUTING.md](CONTRIBUTING.md). Per le vulnerabilità segui invece [SECURITY.md](SECURITY.md).
