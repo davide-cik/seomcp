@@ -95,5 +95,5 @@ Dopo ogni rilascio: aggiornare SEO Audit (`/home/datareport/seoaudit`, usa seomc
 
 ## Progetti collegati
 
-- **SEO Audit** (`/home/datareport/seoaudit`): web app che usa seomcp come libreria per 11 check (vedi il suo CLAUDE.md, sezione "Dipendenza seomcp").
+- **SEO Audit** (`/home/datareport/seoaudit`): web app che usa seomcp come libreria per 13 check (vedi il suo CLAUDE.md, sezione "Dipendenza seomcp").
 - **Versione remota per aziende** (connettore federato di Microsoft 365 Copilot): progetto rimandato, documento di progetto su https://claude.ai/code/artifact/90493cc1-2cd5-4af3-b1a9-2b0bbf390d47. Sul sito c'è già la pagina `/installa/microsoft-365-copilot/` ("non ancora").
