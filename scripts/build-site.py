@@ -866,6 +866,9 @@ def tools_page() -> str:
 # Novità per la pagina /novita/, dalla più recente. Ogni voce: (data, titolo, testo, link, nomi di tool o prompt).
 # Se uno dei nomi è in IN_ARRIVO la voce mostra il badge "in arrivo". Va aggiornata a ogni funzionalità nuova.
 NOVITA = [
+    ("2026-12-02", "Due controlli nuovi in SEO Audit",
+     "SEO Audit, la web app che usa seomcp come libreria, passa a 55 controlli. «URL della sitemap» verifica su un campione distribuito su tutta la sitemap che le pagine rispondano 200, senza redirect né errori. «Correzioni di velocità» riporta gli insight di Lighthouse 13 non superati, ordinati per risparmio stimato.",
+     [("https://seoaudit.contentisking.guru/", "Prova SEO Audit"), ("/core-web-vitals/", "Core Web Vitals")], []),
     ("2026-12-02", "120 domande pronte",
      "L'archivio di domande da copiare nell'assistente passa a 120, con quelle dei prompt nuovi: perché una pagina non è su Google, i redirect per gli errori 404, i dati ora per ora, i mercati esteri, il traffico che Analytics non vede, le domande degli utenti e se la pagina risponde, gli insight di Lighthouse, la salute su Bing.",
      [], []),
