@@ -49,3 +49,32 @@ describe('Search Analytics API: novità di novembre 2026', () => {
     expect(err(() => validateQuery({ ...base, filters: [{ dimension: 'brandedClassification', operator: 'equals', expression: 'NON_BRANDED' }], filterLists: [{ dimension: 'device', expressions: ['MOBILE'] }] }))).toBeNull();
   });
 });
+
+describe('errori di Google tradotti per Search Console (issue #5)', () => {
+  const failing = (status: number, message = '') => {
+    const api = { searchanalytics: { query: async () => Promise.reject({ response: { status, data: { error: { message } } } }) } };
+    return new GscClient(undefined, api as unknown as searchconsole_v1.Searchconsole);
+  };
+  const errorOf = async (status: number, message?: string) => (await failing(status, message).query(base).catch((e: unknown) => e)) as SeoMcpError;
+
+  it('401: credenziali non valide, con il comando per rifare l\'autorizzazione', async () => {
+    const e = await errorOf(401);
+    expect(e.code).toBe('AUTH_FAILED');
+    expect(e.hint).toContain('auth google');
+  });
+
+  it('403: nessun accesso alla proprietà, con come aggiungere l\'utente in Search Console', async () => {
+    const e = await errorOf(403, 'User does not have sufficient permission for site');
+    expect(e.code).toBe('PERMISSION_DENIED');
+    expect(e.message).toContain('sc-domain:esempio.it');
+    expect(e.hint).toContain('Utenti e autorizzazioni');
+  });
+
+  it('429: quota superata', async () => {
+    expect((await errorOf(429)).code).toBe('QUOTA_EXCEEDED');
+  });
+
+  it('errore generico: UPSTREAM_ERROR', async () => {
+    expect((await errorOf(500, 'Backend Error')).code).toBe('UPSTREAM_ERROR');
+  });
+});

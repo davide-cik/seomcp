@@ -25,7 +25,7 @@ Guida per Claude Code (e per chi contribuisce) su questo repository.
 
 ```bash
 npm run typecheck        # tsc --noEmit
-npm test                 # vitest (oggi 147 test)
+npm test                 # vitest (oggi 151 test)
 npm run build            # dist/ (tsconfig.build.json)
 npm run dev              # avvia il server MCP da sorgente (stdio)
 npm run doctor           # verifica configurazione e credenziali

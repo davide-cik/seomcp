@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.71 — 2026-12-02
+
+- Test della traduzione degli errori di Google per Search Console (401, 403, 429, errore generico) passando da `GscClient` (issue #5).
+
 ## 0.1.70 — 2026-12-02
 
 - 0.1.69 pubblicata su npm: versione aggiornata su sito e SEO Audit.
