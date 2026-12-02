@@ -39,7 +39,6 @@ export interface PsiResult {
   scores: Partial<Record<PsiCategory, number>>;
   /** Metriche di laboratorio (Lighthouse). */
   lab: Record<string, { value: string; numeric?: number }>;
-  /** Opportunità di miglioramento, ordinate per risparmio stimato. */
   /**
    * Correzioni ordinate per risparmio. Da Lighthouse 13 molte sono "insight" (id che finisce con -insight):
    * il risparmio è in metricSavings (ms per FCP, LCP, INP, TBT; CLS senza unità), non più in overallSavingsMs.
