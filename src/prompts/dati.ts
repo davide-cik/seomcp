@@ -442,4 +442,78 @@ Se Cloudflare non è configurato, usa tech_site_check (pagina 404 e link interni
 
 ${REGOLE}`),
   );
+
+  server.registerPrompt(
+    'visite-reali',
+    {
+      title: 'Quanto traffico non vede Analytics?',
+      description: 'Mette a confronto giorno per giorno le visite viste da Cloudflare, che conta ogni richiesta, con le sessioni di Google Analytics, che non vede chi rifiuta i cookie o blocca gli script: quanto traffico manca e dove.',
+      argsSchema: {
+        url: z.string().describe('Il sito, es. https://www.esempio.it'),
+        giorni: z.string().optional().describe('Periodo in giorni, fino a 28, default 28'),
+      },
+    },
+    ({ url, giorni: g }) =>
+      text(`Stima quanto traffico di ${url} non arriva in Google Analytics.
+
+1. Con cf_traffic (ultimi ${g ?? '28'} giorni) prendi visite e pagine viste giorno per giorno secondo Cloudflare. Ricorda che comprendono anche i bot che Cloudflare non riconosce: sono una stima per eccesso delle persone.
+2. Con ga_report (stesso periodo, dimensions ["date"], metrics ["sessions","screenPageViews"]) prendi sessioni e pagine viste di Analytics. Le date di Cloudflare sono in UTC, quelle di Analytics nel fuso della proprietà: confronta per giorno sapendo che i bordi possono spostarsi di qualche ora.
+3. Calcola il rapporto tra visite di Cloudflare e sessioni di Analytics, giorno per giorno e sul totale, e confronta le pagine viste. Un rapporto stabile indica la quota di chi rifiuta i cookie o blocca gli script; un salto improvviso indica un problema: tag di Analytics tolto da alcune pagine, banner dei cookie cambiato, ondata di bot.
+4. Con cf_ai_crawlers, se serve, togli dal confronto i crawler AI riconosciuti, che Cloudflare conta e Analytics no.
+5. Chiudi con quanta parte del traffico reale Analytics non vede (come intervallo, non come numero preciso), i giorni anomali e cosa controllare: banner dei cookie, modalità di consenso, tag mancanti.
+
+Se Cloudflare o Analytics non sono configurati il confronto non è possibile: chiama seomcp_status, dillo in una riga e indica cosa serve per attivarlo.
+
+${REGOLE}`),
+  );
+
+  server.registerPrompt(
+    'link-in-entrata',
+    {
+      title: 'Chi mi linka?',
+      description: 'I link in entrata secondo Bing (pagine più linkate, domini di provenienza, testi dei link) messi accanto al traffico da Google: pagine forti da valorizzare, testi dei link troppo uniformi, pagine importanti senza link.',
+      argsSchema: {
+        sito: z.string().optional().describe('Sito come registrato in Bing Webmaster Tools. Se omesso usa quello predefinito.'),
+        dettaglio: z.string().optional().describe('Per quante delle pagine più linkate leggere domini e testi dei link, default 10'),
+      },
+    },
+    ({ sito: s, dettaglio }) =>
+      text(`Analizza i link in entrata${s ? ` di ${s}` : ' del sito'}.
+
+1. Con bing_inbound_links (detailPages ${dettaglio ?? '10'}) prendi le pagine più linkate, i domini di provenienza e i testi dei link. È una fotografia attuale dell'indice di Bing, senza storico: se l'elenco è vuoto non vuol dire che il sito non abbia link.
+2. Leggi la distribuzione: quanta parte dei link va alla home e quanta alle pagine interne, quali domini linkano di più, se i testi dei link sono vari (nome del brand, argomento, URL) o troppo uniformi e commerciali.
+3. Con gsc_performance (dimensions ["page"], ultimi 90 giorni) metti accanto il traffico da Google: pagine molto linkate ma con pochi clic (forza da sfruttare con link interni verso le pagine importanti e con contenuti più completi) e pagine che portano traffico ma non hanno link (da promuovere).
+4. Con bing_page_stats, se utile, verifica se le pagine più linkate rendono anche su Bing.
+5. Chiudi con tre elenchi: pagine forti da usare per i link interni, pagine importanti da promuovere, e i domini con cui vale la pena coltivare la relazione. Non proporre acquisto di link o scambi: vanno contro le linee guida dei motori di ricerca.
+
+${NON_CONFIGURATA}
+
+${REGOLE}`),
+  );
+
+  server.registerPrompt(
+    'schede-prodotto',
+    {
+      title: 'Schede prodotto',
+      description: 'Per gli e-commerce: dati strutturati Product idonei ai risultati con prezzo e disponibilità, immagini, velocità reale, e i ricavi organici delle schede, per capire quali sistemare per prime.',
+      argsSchema: {
+        url: z.string().describe('Una scheda prodotto rappresentativa, es. https://www.esempio.it/prodotto/scarpa-x/'),
+        altre: z.string().optional().describe('Altre schede da controllare, separate da virgola'),
+      },
+    },
+    ({ url, altre }) => {
+      const list = [url, ...(altre ? altre.split(',').map((u) => u.trim()).filter(Boolean) : [])].slice(0, 5);
+      return text(`Controlla le schede prodotto: ${list.join(', ')}.
+
+1. Con schema_validate su ogni scheda: Product con name, image, offers (price, priceCurrency, availability), e se ci sono recensioni aggregateRating e review coerenti con la pagina. Indica quali risultati avanzati sono possibili (prezzo e disponibilità nei risultati, schede commerciante) e cosa manca per ottenerli.
+2. Con tech_page_audit: title e description con il nome del prodotto, un solo H1, immagini con testo alternativo e dimensioni dichiarate, canonical corretto (attenzione alle varianti di colore e taglia e ai parametri nell'URL), indicizzabilità.
+3. Con crux_query sull'origine del sito (e sulla scheda se ha abbastanza traffico) i Core Web Vitals reali su mobile: sulle schede l'LCP è quasi sempre l'immagine principale.
+4. Se Analytics è configurato, con ga_organic_landing_pages trova le schede che portano più ricavi e sessioni dalla ricerca organica: le correzioni vanno fatte prima su quelle, e sul modello di pagina se il problema è comune.
+5. Chiudi con una tabella per scheda (dati strutturati, immagini, velocità, ricavi organici) e le correzioni in ordine di impatto, con il JSON-LD Product corretto pronto da incollare.
+
+${NON_CONFIGURATA}
+
+${REGOLE}`);
+    },
+  );
 }

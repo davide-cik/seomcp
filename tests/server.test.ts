@@ -177,6 +177,7 @@ describe('server MCP', () => {
       'errori-da-sistemare',
       'google-vs-bing',
       'le-ai-sanno-chi-sono',
+      'link-in-entrata',
       'mercati-esteri',
       'opportunita-distanza-di-tiro',
       'ottimizza-risposte',
@@ -187,11 +188,13 @@ describe('server MCP', () => {
       'report-mensile',
       'ricerca-visiva',
       'salute-su-bing',
+      'schede-prodotto',
       'sito-aperto-alle-ai',
       'title-description-ctr',
       'traffico-che-non-converte',
       'traffico-dalle-ai',
       'ultime-ore',
+      'visite-reali',
     ]);
     const res = await client.getPrompt({ name: 'confronto-concorrenti', arguments: { url: 'https://a.it/', concorrenti: 'https://b.it/, https://c.it/' } });
     const text = (res.messages[0]?.content as { text: string }).text;

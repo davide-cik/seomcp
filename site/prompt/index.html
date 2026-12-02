@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prompt per SEO, GEO e AEO · seomcp</title>
-  <meta name="description" content="I 30 prompt di seomcp per SEO, GEO e AEO, divisi per obiettivo: capire i dati, migliorare i risultati, farsi citare dalle AI, controlli e correzioni.">
+  <meta name="description" content="I 33 prompt di seomcp per SEO, GEO e AEO, divisi per obiettivo: capire i dati, migliorare i risultati, farsi citare dalle AI, controlli e correzioni.">
   <link rel="canonical" href="https://seomcp.contentisking.guru/prompt/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Prompt per SEO, GEO e AEO · seomcp">
-  <meta property="og:description" content="I 30 prompt di seomcp per SEO, GEO e AEO, divisi per obiettivo: capire i dati, migliorare i risultati, farsi citare dalle AI, controlli e correzioni.">
+  <meta property="og:description" content="I 33 prompt di seomcp per SEO, GEO e AEO, divisi per obiettivo: capire i dati, migliorare i risultati, farsi citare dalle AI, controlli e correzioni.">
   <meta property="og:url" content="https://seomcp.contentisking.guru/prompt/">
   <meta property="og:locale" content="it_IT">
   <link rel="stylesheet" href="/style.css?v=6ec1ed893b">
@@ -21,12 +21,12 @@
   <main id="main" class="doc">
     <div class="wrap">
       <nav class="crumbs" aria-label="Percorso"><a href="/">seomcp</a> › Prompt</nav>
-      <h1>30 prompt per SEO, GEO e AEO</h1>
+      <h1>33 prompt per SEO, GEO e AEO</h1>
       <p class="lead">I <a href="/tool/">tool</a> misurano, i prompt ragionano sulle misure. Ogni prompt è un'analisi già impostata: combina i tool giusti, cita i numeri che ha trovato e chiude con le correzioni in ordine di impatto. Sono divisi per obiettivo; dentro l'assistente la stessa guida è la risorsa <code>seomcp://prompt</code>.</p>
       
       <ul class="area-list">
-        <li><div class="area-head"><a href="#capire-i-dati">Capire i dati</a> <span class="area-count">7 prompt</span></div><p>Cosa sta succedendo al sito: andamento, cali, conversioni, confronto tra motori e domande degli utenti.</p></li>
-        <li><div class="area-head"><a href="#migliorare">Migliorare i risultati</a> <span class="area-count">7 prompt</span></div><p>Dove si guadagna di più con meno lavoro: posizioni, CTR, contenuti in concorrenza, velocità e nuovi contenuti.</p></li>
+        <li><div class="area-head"><a href="#capire-i-dati">Capire i dati</a> <span class="area-count">9 prompt</span></div><p>Cosa sta succedendo al sito: andamento, cali, conversioni, confronto tra motori e domande degli utenti.</p></li>
+        <li><div class="area-head"><a href="#migliorare">Migliorare i risultati</a> <span class="area-count">8 prompt</span></div><p>Dove si guadagna di più con meno lavoro: posizioni, CTR, contenuti in concorrenza, velocità e nuovi contenuti.</p></li>
         <li><div class="area-head"><a href="#farsi-citare">Farsi citare dalle AI</a> <span class="area-count">8 prompt</span></div><p>GEO e AEO: farsi leggere, capire e citare da ChatGPT, Perplexity, Gemini e dalle AI Overviews di Google.</p></li>
         <li><div class="area-head"><a href="#controlli">Controlli e correzioni</a> <span class="area-count">8 prompt</span></div><p>Verifiche tecniche con la lista delle correzioni pronta: prima di pubblicare, dopo una migrazione, quando qualcosa non torna.</p></li>
       </ul>
@@ -43,7 +43,7 @@
       </section>
 
       <section class="doc-block" id="capire-i-dati">
-        <h2>Capire i dati <span class="area-count">7 prompt</span></h2>
+        <h2>Capire i dati <span class="area-count">9 prompt</span></h2>
         <p>Cosa sta succedendo al sito: andamento, cali, conversioni, confronto tra motori e domande degli utenti.</p>
         <article class="prompt-card" id="calo-traffico">
           <h3>Perché sto perdendo traffico?</h3>
@@ -77,6 +77,28 @@
             <dt>Credenziali</dt><dd><a href="/credenziali/#search-console">Google Search Console</a></dd>
           </dl>
           <p class="prompt-ask"><span>Oppure chiedilo così:</span> «Come va il sito in Svizzera, Germania e Austria rispetto all&#x27;Italia?»</p>
+        </article>
+        <article class="prompt-card" id="visite-reali">
+          <h3>Quanto traffico non vede Analytics?</h3>
+          <p>Le visite viste da Cloudflare, che conta ogni richiesta, a confronto giorno per giorno con le sessioni di Analytics, che non vede chi rifiuta i cookie: quanto traffico manca, i giorni anomali e cosa controllare.</p>
+          <dl class="prompt-meta">
+            <dt>Comando</dt><dd><code>visite-reali</code></dd>
+            <dt>Gli dai</dt><dd><code>url</code> (il sito), <code>giorni</code> (il periodo, fino a 28, di default 28)</dd>
+            <dt>Usa</dt><dd><a href="/tool/#cf_traffic"><code>cf_traffic</code></a>, <a href="/tool/#ga_report"><code>ga_report</code></a>, <a href="/tool/#cf_ai_crawlers"><code>cf_ai_crawlers</code></a></dd>
+            <dt>Credenziali</dt><dd><a href="/credenziali/#cloudflare">Cloudflare</a> + <a href="/credenziali/#google-analytics">Google Analytics 4</a></dd>
+          </dl>
+          <p class="prompt-ask"><span>Oppure chiedilo così:</span> «Quante visite reali non arrivano in Google Analytics, per esempio per il rifiuto dei cookie?»</p>
+        </article>
+        <article class="prompt-card" id="link-in-entrata">
+          <h3>Chi mi linka?</h3>
+          <p>I link in entrata secondo Bing (pagine più linkate, domini, testi dei link) accanto al traffico da Google: pagine forti da sfruttare con i link interni e pagine importanti da promuovere.</p>
+          <dl class="prompt-meta">
+            <dt>Comando</dt><dd><code>link-in-entrata</code></dd>
+            <dt>Gli dai</dt><dd><code>sito</code> (il sito in Bing Webmaster Tools, facoltativo), <code>dettaglio</code> (quante pagine approfondire, di default 10)</dd>
+            <dt>Usa</dt><dd><a href="/tool/#bing_inbound_links"><code>bing_inbound_links</code></a>, <a href="/tool/#gsc_performance"><code>gsc_performance</code></a>, <a href="/tool/#bing_page_stats"><code>bing_page_stats</code></a></dd>
+            <dt>Credenziali</dt><dd><a href="/credenziali/#bing">Bing Webmaster Tools</a> (con <a href="/credenziali/#search-console">Search Console</a> aggiunge il traffico da Google)</dd>
+          </dl>
+          <p class="prompt-ask"><span>Oppure chiedilo così:</span> «Quali siti mi linkano, a quali pagine e con quali testi, e come sfrutto i link che ho?»</p>
         </article>
         <article class="prompt-card" id="report-mensile">
           <h3>Report mensile per il cliente</h3>
@@ -124,7 +146,7 @@
         </article>
       </section>
       <section class="doc-block" id="migliorare">
-        <h2>Migliorare i risultati <span class="area-count">7 prompt</span></h2>
+        <h2>Migliorare i risultati <span class="area-count">8 prompt</span></h2>
         <p>Dove si guadagna di più con meno lavoro: posizioni, CTR, contenuti in concorrenza, velocità e nuovi contenuti.</p>
         <article class="prompt-card" id="ricerca-visiva">
           <h3>Mi trovano con Google Lens?</h3>
@@ -136,6 +158,17 @@
             <dt>Credenziali</dt><dd><a href="/credenziali/#search-console">Google Search Console</a></dd>
           </dl>
           <p class="prompt-ask"><span>Oppure chiedilo così:</span> «Quanto traffico mi arriva da Google Lens e dalla ricerca per immagini, e come miglioro le immagini?»</p>
+        </article>
+        <article class="prompt-card" id="schede-prodotto">
+          <h3>Schede prodotto</h3>
+          <p>Per gli e-commerce: dati strutturati Product idonei ai risultati con prezzo e disponibilità, immagini, velocità reale e ricavi organici delle schede, con il JSON-LD corretto pronto da incollare.</p>
+          <dl class="prompt-meta">
+            <dt>Comando</dt><dd><code>schede-prodotto</code></dd>
+            <dt>Gli dai</dt><dd><code>url</code> (una scheda prodotto rappresentativa), <code>altre</code> (altre schede, separate da virgola, facoltative)</dd>
+            <dt>Usa</dt><dd><a href="/tool/#schema_validate"><code>schema_validate</code></a>, <a href="/tool/#tech_page_audit"><code>tech_page_audit</code></a>, <a href="/tool/#crux_query"><code>crux_query</code></a>, <a href="/tool/#ga_organic_landing_pages"><code>ga_organic_landing_pages</code></a></dd>
+            <dt>Credenziali</dt><dd><a href="/credenziali/#senza-credenziali">nessuna</a> (con la <a href="/credenziali/#api-key">API key Google</a> aggiunge la velocità reale, con <a href="/credenziali/#google-analytics">Analytics</a> i ricavi organici)</dd>
+          </dl>
+          <p class="prompt-ask"><span>Oppure chiedilo così:</span> «Le mie schede prodotto hanno tutto per comparire con prezzo e disponibilità su Google?»</p>
         </article>
         <article class="prompt-card" id="contenuti-da-aggiornare">
           <h3>Contenuti da aggiornare</h3>

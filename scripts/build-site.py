@@ -637,6 +637,16 @@ PROMPT_AREAS = [
          [("paesi", "codici ISO a 3 lettere, es. che,deu,aut"), ("sito", "la proprietà Search Console, facoltativa"), ("giorni", "il periodo, di default 90")],
          ["gsc_performance", "gsc_compare_periods", "tech_page_audit"], [GSC],
          "Come va il sito in Svizzera, Germania e Austria rispetto all'Italia?"),
+        ("visite-reali", "Quanto traffico non vede Analytics?",
+         "Le visite viste da Cloudflare, che conta ogni richiesta, a confronto giorno per giorno con le sessioni di Analytics, che non vede chi rifiuta i cookie: quanto traffico manca, i giorni anomali e cosa controllare.",
+         [("url", "il sito"), ("giorni", "il periodo, fino a 28, di default 28")],
+         ["cf_traffic", "ga_report", "cf_ai_crawlers"], [CF, GA],
+         "Quante visite reali non arrivano in Google Analytics, per esempio per il rifiuto dei cookie?"),
+        ("link-in-entrata", "Chi mi linka?",
+         "I link in entrata secondo Bing (pagine più linkate, domini, testi dei link) accanto al traffico da Google: pagine forti da sfruttare con i link interni e pagine importanti da promuovere.",
+         [("sito", "il sito in Bing Webmaster Tools, facoltativo"), ("dettaglio", "quante pagine approfondire, di default 10")],
+         ["bing_inbound_links", "gsc_performance", "bing_page_stats"], [BING],
+         "Quali siti mi linkano, a quali pagine e con quali testi, e come sfrutto i link che ho?"),
         ("report-mensile", "Report mensile per il cliente",
          "Andamento su Google, pagine e query migliori e peggiori, conversioni organiche e tre azioni per il mese successivo, scritto per chi non fa SEO.",
          [("sito", "la proprietà Search Console, facoltativa"), ("mese", "il mese da raccontare, di default gli ultimi 28 giorni")],
@@ -664,6 +674,11 @@ PROMPT_AREAS = [
          [("sito", "la proprietà Search Console, facoltativa"), ("giorni", "il periodo, di default 90")],
          ["gsc_performance", "tech_page_audit", "schema_validate"], [GSC],
          "Quanto traffico mi arriva da Google Lens e dalla ricerca per immagini, e come miglioro le immagini?"),
+        ("schede-prodotto", "Schede prodotto",
+         "Per gli e-commerce: dati strutturati Product idonei ai risultati con prezzo e disponibilità, immagini, velocità reale e ricavi organici delle schede, con il JSON-LD corretto pronto da incollare.",
+         [("url", "una scheda prodotto rappresentativa"), ("altre", "altre schede, separate da virgola, facoltative")],
+         ["schema_validate", "tech_page_audit", "crux_query", "ga_organic_landing_pages"], None,
+         "Le mie schede prodotto hanno tutto per comparire con prezzo e disponibilità su Google?"),
         ("contenuti-da-aggiornare", "Contenuti da aggiornare",
          "Trova le pagine che perdono traffico rispetto all'anno prima e sono invecchiate (date, dati, fonti), e propone cosa aggiornare pagina per pagina, a partire da quelle che valgono di più.",
          [("sito", "la proprietà Search Console, facoltativa"), ("sezione", "una sezione del sito, es. /blog/, facoltativa")],
@@ -851,6 +866,9 @@ def tools_page() -> str:
 # Novità per la pagina /novita/, dalla più recente. Ogni voce: (data, titolo, testo, link, nomi di tool o prompt).
 # Se uno dei nomi è in IN_ARRIVO la voce mostra il badge "in arrivo". Va aggiornata a ogni funzionalità nuova.
 NOVITA = [
+    ("2026-12-02", "Traffico reale, link in entrata e schede prodotto",
+     "«Quanto traffico non vede Analytics?» confronta le visite di Cloudflare con le sessioni di Analytics. «Chi mi linka?» legge i link in entrata secondo Bing accanto al traffico da Google. «Schede prodotto» controlla dati strutturati, immagini, velocità e ricavi delle schede di un e-commerce.",
+     [("/prompt/#visite-reali", "I nuovi prompt")], []),
     ("2026-12-02", "Cinque prompt per i casi di tutti i giorni",
      "«Perché questa pagina non è su Google?» trova la causa e cosa fare. «Prima di pubblicare» controlla una pagina nuova da cima a fondo. «Contenuti da aggiornare» trova le pagine invecchiate che perdono traffico. «Come mi vede Bing?» controlla scansione, indice e link. «Errori 404 e 5xx da sistemare» prepara i redirect da creare.",
      [("/prompt/#pagina-non-indicizzata", "I nuovi prompt")], []),
@@ -1210,6 +1228,10 @@ def prompts_page() -> str:
             args_html = ", ".join(f"<code>{a}</code> ({html.escape(d)})" for a, d in args)
             cred_html = (" + ".join(f'<a href="/credenziali/#{c[1]}">{html.escape(c[0])}</a>' for c in cred) if cred
                          else '<a href="/credenziali/#senza-credenziali">nessuna</a>')
+            if pname == "schede-prodotto":
+                cred_html += ' (con la <a href="/credenziali/#api-key">API key Google</a> aggiunge la velocità reale, con <a href="/credenziali/#google-analytics">Analytics</a> i ricavi organici)'
+            if pname == "link-in-entrata":
+                cred_html += ' (con <a href="/credenziali/#search-console">Search Console</a> aggiunge il traffico da Google)'
             if pname == "errori-da-sistemare":
                 cred_html += ' (con <a href="/credenziali/#search-console">Search Console</a> sa quali URL avevano traffico; senza Cloudflare usa i controlli tecnici)'
             if pname == "pagina-non-indicizzata":

@@ -21,6 +21,8 @@ export const PROMPT_GUIDE: PromptCategory[] = [
       { nome: 'calo-traffico', titolo: 'Perché sto perdendo traffico?', serve: 'Search Console', chiedi: 'Perché il sito ha perso clic nelle ultime 4 settimane? Dimmi quali pagine e la causa più probabile.' },
       { nome: 'brand-e-non-brand', titolo: 'Quanto dipendo dal brand?', serve: 'Search Console', chiedi: 'Quanta parte del traffico da Google viene da chi cerca già il mio brand, e dove posso crescere con chi non mi conosce?' },
       { nome: 'mercati-esteri', titolo: 'Come vado all\u2019estero?', serve: 'Search Console', chiedi: 'Come va il sito in Svizzera, Germania e Austria rispetto all\'Italia?' },
+      { nome: 'visite-reali', titolo: 'Quanto traffico non vede Analytics?', serve: 'Cloudflare, Analytics', chiedi: 'Quante visite reali non arrivano in Google Analytics, per esempio per il rifiuto dei cookie?' },
+      { nome: 'link-in-entrata', titolo: 'Chi mi linka?', serve: 'Bing (più Search Console)', chiedi: 'Quali siti mi linkano, a quali pagine e con quali testi, e come sfrutto i link che ho?' },
       { nome: 'report-mensile', titolo: 'Report mensile per il cliente', serve: 'Search Console, Analytics', chiedi: 'Preparami il report del mese scorso per il cliente, comprensibile per chi non fa SEO.' },
       { nome: 'traffico-che-non-converte', titolo: 'Traffico che non converte', serve: 'Search Console, Analytics', chiedi: 'Quali pagine ricevono molti clic da Google ma convertono poco, e perché?' },
       { nome: 'google-vs-bing', titolo: 'Google e Bing a confronto', serve: 'Search Console, Bing', chiedi: 'Dove vado bene su Google e male su Bing, e il contrario?' },
@@ -33,6 +35,7 @@ export const PROMPT_GUIDE: PromptCategory[] = [
     intro: 'Dove si guadagna di più con meno lavoro: posizioni, CTR, contenuti in concorrenza, velocità e nuovi contenuti.',
     prompt: [
       { nome: 'ricerca-visiva', titolo: 'Mi trovano con Google Lens?', serve: 'Search Console', chiedi: 'Quanto traffico mi arriva da Google Lens e dalla ricerca per immagini, e come miglioro le immagini?' },
+      { nome: 'schede-prodotto', titolo: 'Schede prodotto', serve: 'nessuna credenziale (più API key e Analytics)', chiedi: 'Le mie schede prodotto hanno tutto per comparire con prezzo e disponibilità su Google?' },
       { nome: 'contenuti-da-aggiornare', titolo: 'Contenuti da aggiornare', serve: 'Search Console', chiedi: 'Quali pagine perdono traffico rispetto all\'anno scorso perché sono invecchiate, e cosa aggiorno in ciascuna?' },
       { nome: 'opportunita-distanza-di-tiro', titolo: 'Opportunità a distanza di tiro', serve: 'Search Console', chiedi: 'Quali pagine sono quasi in prima pagina e cosa aggiungo a ciascuna per salire?' },
       { nome: 'title-description-ctr', titolo: 'Title e description che non convincono', serve: 'Search Console', chiedi: 'Quali pagine hanno un CTR troppo basso per la loro posizione? Riscrivimi title e description.' },
