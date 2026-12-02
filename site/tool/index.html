@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tutti i tool e i prompt · seomcp</title>
-  <meta name="description" content="I 36 tool e i 25 prompt di seomcp in dettaglio: Search Console, Analytics 4, Bing Webmaster, Cloudflare, Core Web Vitals, GEO/AEO, validatore schema.org e controlli tecnici.">
+  <meta name="description" content="I 37 tool e i 25 prompt di seomcp in dettaglio: Search Console, Analytics 4, Bing Webmaster, Cloudflare, Core Web Vitals, GEO/AEO, validatore schema.org e controlli tecnici.">
   <link rel="canonical" href="https://seomcp.contentisking.guru/tool/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Tutti i tool e i prompt · seomcp">
-  <meta property="og:description" content="I 36 tool e i 25 prompt di seomcp in dettaglio: Search Console, Analytics 4, Bing Webmaster, Cloudflare, Core Web Vitals, GEO/AEO, validatore schema.org e controlli tecnici.">
+  <meta property="og:description" content="I 37 tool e i 25 prompt di seomcp in dettaglio: Search Console, Analytics 4, Bing Webmaster, Cloudflare, Core Web Vitals, GEO/AEO, validatore schema.org e controlli tecnici.">
   <meta property="og:url" content="https://seomcp.contentisking.guru/tool/">
   <meta property="og:locale" content="it_IT">
   <link rel="stylesheet" href="/style.css?v=6ec1ed893b">
@@ -21,7 +21,7 @@
   <main id="main" class="doc">
     <div class="wrap">
       <nav class="crumbs" aria-label="Percorso"><a href="/">seomcp</a> › Tool</nav>
-      <h1>36 tool e 25 prompt</h1>
+      <h1>37 tool e 25 prompt</h1>
       <p class="lead">Tutti in sola lettura: seomcp legge i dati, non modifica nulla. Collega solo le fonti che usi: ogni gruppo indica cosa serve, e la pagina <a href="/credenziali/">Credenziali</a> spiega come ottenerlo con i link diretti.</p>
       
 
@@ -29,7 +29,7 @@
         <h2>Google Search Console <span class="area-count">7 tool</span></h2>
         <p class="small">Richiede: <a href="/credenziali/#search-console">credenziali Google: service account o OAuth</a>.</p>
         <dl class="tools">
-          <dt id="gsc_performance"><code>gsc_performance</code></dt><dd>Clic, impressioni, CTR e posizione media, raggruppati per query, pagina, paese, dispositivo, data, ora o aspetto nei risultati. Ricerche con il brand e senza secondo la classificazione di Google, traffico da Google Lens e Cerchia e cerca, più paesi o dispositivi in una sola richiesta, dati delle ultime ore. Fino a 25.000 righe.</dd>
+          <dt id="gsc_performance"><code>gsc_performance</code></dt><dd>Clic, impressioni, CTR e posizione media, raggruppati per query, pagina, paese, dispositivo, data, ora o aspetto nei risultati. Ricerche con il brand e senza secondo la classificazione di Google, traffico da Google Lens e Cerchia e cerca, più paesi o dispositivi in una sola richiesta, dati delle ultime ore. Fino a 25.000 righe per richiesta, oltre con fetchAll (tetto di default 100.000).</dd>
           <dt id="gsc_compare_periods"><code>gsc_compare_periods</code></dt><dd>Confronto con il periodo precedente o con lo stesso periodo dell&#x27;anno prima: i cali e le crescite di clic più forti, con i totali.</dd>
           <dt id="gsc_striking_distance"><code>gsc_striking_distance</code></dt><dd>Query per cui il sito è già visibile ma non in cima (posizione 4-20), ordinate per impressioni: le ottimizzazioni più rapide.</dd>
           <dt id="gsc_question_queries"><code>gsc_question_queries</code></dt><dd>Le domande vere degli utenti: query a domanda (come, cosa, perché, quanto, quale, differenza…) con tipo, pagina, impressioni, clic, CTR e posizione, raggruppate per tipo e per pagina. Il punto di partenza dell&#x27;AEO.</dd>
@@ -51,7 +51,7 @@
         </dl>
       </section>
       <section class="doc-block" id="bing">
-        <h2>Bing Webmaster Tools <span class="area-count">6 tool</span></h2>
+        <h2>Bing Webmaster Tools <span class="area-count">7 tool</span></h2>
         <p class="small">Richiede: <a href="/credenziali/#bing">una API key di Bing Webmaster Tools</a>.</p>
         <dl class="tools">
           <dt id="bing_query_stats"><code>bing_query_stats</code></dt><dd>Impressioni, clic e posizione media per query su Bing, per periodo o aggregate.</dd>
@@ -59,6 +59,7 @@
           <dt id="bing_keyword_stats"><code>bing_keyword_stats</code></dt><dd>Volumi di ricerca storici di una keyword su Bing, di default per Italia e italiano.</dd>
           <dt id="bing_inbound_links"><code>bing_inbound_links</code></dt><dd>Link in entrata secondo l&#x27;indice di Bing (Search Console non li dà via API): pagine più linkate, siti di provenienza e testi dei link. È una fotografia attuale, senza storico.</dd>
           <dt id="bing_crawl"><code>bing_crawl</code></dt><dd>Come Bing scansiona il sito: pagine scansionate e nell&#x27;indice giorno per giorno, risposte 2xx, 3xx, 4xx e 5xx, blocchi di robots.txt, e gli URL con problemi di scansione ordinati per link interni.</dd>
+          <dt id="bing_url_info"><code>bing_url_info</code></dt><dd>Stato di un URL nell&#x27;indice di Bing, come l&#x27;ispezione URL di Search Console: se Bing lo conosce, quando lo ha scoperto e scansionato, l&#x27;ultima risposta HTTP, i link che lo raggiungono. Anche per un intero dominio.</dd>
           <dt id="bing_list_sites"><code>bing_list_sites</code></dt><dd>I siti del tuo account Bing Webmaster Tools.</dd>
         </dl>
       </section>

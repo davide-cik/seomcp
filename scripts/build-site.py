@@ -551,7 +551,7 @@ SCHEMA_PAGE = f"""      <nav class="crumbs" aria-label="Percorso"><a href="/">se
 
 TOOL_GROUPS = [
     ("search-console", "Google Search Console", "credenziali Google (service account o OAuth).", None, [
-        ("gsc_performance", "Clic, impressioni, CTR e posizione media, raggruppati per query, pagina, paese, dispositivo, data, ora o aspetto nei risultati. Ricerche con il brand e senza secondo la classificazione di Google, traffico da Google Lens e Cerchia e cerca, più paesi o dispositivi in una sola richiesta, dati delle ultime ore. Fino a 25.000 righe."),
+        ("gsc_performance", "Clic, impressioni, CTR e posizione media, raggruppati per query, pagina, paese, dispositivo, data, ora o aspetto nei risultati. Ricerche con il brand e senza secondo la classificazione di Google, traffico da Google Lens e Cerchia e cerca, più paesi o dispositivi in una sola richiesta, dati delle ultime ore. Fino a 25.000 righe per richiesta, oltre con fetchAll (tetto di default 100.000)."),
         ("gsc_compare_periods", "Confronto con il periodo precedente o con lo stesso periodo dell'anno prima: i cali e le crescite di clic più forti, con i totali."),
         ("gsc_striking_distance", "Query per cui il sito è già visibile ma non in cima (posizione 4-20), ordinate per impressioni: le ottimizzazioni più rapide."),
         ("gsc_question_queries", "Le domande vere degli utenti: query a domanda (come, cosa, perché, quanto, quale, differenza…) con tipo, pagina, impressioni, clic, CTR e posizione, raggruppate per tipo e per pagina. Il punto di partenza dell'AEO."),
@@ -573,6 +573,7 @@ TOOL_GROUPS = [
         ("bing_keyword_stats", "Volumi di ricerca storici di una keyword su Bing, di default per Italia e italiano."),
         ("bing_inbound_links", "Link in entrata secondo l'indice di Bing (Search Console non li dà via API): pagine più linkate, siti di provenienza e testi dei link. È una fotografia attuale, senza storico."),
         ("bing_crawl", "Come Bing scansiona il sito: pagine scansionate e nell'indice giorno per giorno, risposte 2xx, 3xx, 4xx e 5xx, blocchi di robots.txt, e gli URL con problemi di scansione ordinati per link interni."),
+        ("bing_url_info", "Stato di un URL nell'indice di Bing, come l'ispezione URL di Search Console: se Bing lo conosce, quando lo ha scoperto e scansionato, l'ultima risposta HTTP, i link che lo raggiungono. Anche per un intero dominio."),
         ("bing_list_sites", "I siti del tuo account Bing Webmaster Tools."),
     ]),
     ("core-web-vitals", "Core Web Vitals", "una API key gratuita di Google Cloud.", "/core-web-vitals/", [
@@ -825,6 +826,9 @@ def tools_page() -> str:
 # Novità per la pagina /novita/, dalla più recente. Ogni voce: (data, titolo, testo, link, nomi di tool o prompt).
 # Se uno dei nomi è in IN_ARRIVO la voce mostra il badge "in arrivo". Va aggiornata a ogni funzionalità nuova.
 NOVITA = [
+    ("2026-12-02", "Un URL nell'indice di Bing, e Search Console oltre 25.000 righe",
+     "bing_url_info dice se Bing conosce una pagina, quando l'ha scoperta e scansionata e con quale risposta: l'ispezione URL di Search Console, per Bing. In gsc_performance l'opzione fetchAll legge tutte le righe oltre il limite di 25.000 per richiesta.",
+     [("/tool/#bing_url_info", "bing_url_info")], []),
     ("2026-12-02", "Quattro prompt per le novità di Search Console",
      "«Quanto dipendo dal brand?» divide il traffico tra chi cerca già il marchio e chi no. «Mi trovano con Google Lens?» misura la ricerca visiva. «Com'è andata nelle ultime ore?» legge i dati ora per ora. «Come vado all'estero?» mette a confronto un gruppo di paesi con l'Italia.",
      [("/prompt/#brand-e-non-brand", "I nuovi prompt")], []),

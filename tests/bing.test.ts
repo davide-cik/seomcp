@@ -76,3 +76,25 @@ describe('parseBingDate', () => {
     expect(seen).toEqual(['https://www.esempio.it/guida', '"https://www.esempio.it/guida"']);
   });
 });
+
+describe('stato di un URL nell\'indice di Bing (issue #2)', () => {
+  it('legge le date WCF, scarta la data vuota e riprova con l\'URL tra virgolette se Bing lo rifiuta', async () => {
+    const calls: string[] = [];
+    const fetchMock = vi.fn(async (u: URL) => {
+      const url = new URL(String(u)).searchParams.get('url')!;
+      calls.push(url);
+      if (!url.startsWith('"')) return jsonResponse({ ErrorCode: 7, Message: 'InvalidUrl' }, 400);
+      return jsonResponse({ d: { Url: 'https://www.esempio.it/a', IsPage: true, HttpStatus: 200, LastCrawledDate: '/Date(1735689600000)/', DiscoveryDate: '/Date(-62135596800000)/', DocumentSize: 51234, AnchorCount: 12, TotalChildUrlCount: 0 } });
+    });
+    const info = await new BingClient({ apiKey: 'k', fetch: fetchMock as unknown as typeof fetch }).getUrlInfo('https://www.esempio.it/', 'https://www.esempio.it/a');
+    expect(calls).toEqual(['https://www.esempio.it/a', '"https://www.esempio.it/a"']);
+    expect(info).toEqual({ url: 'https://www.esempio.it/a', isPage: true, httpStatus: 200, lastCrawled: '2025-01-01', discovered: null, documentSize: 51234, anchorCount: 12, childUrls: 0, known: true });
+  });
+
+  it('URL sconosciuto: known false', async () => {
+    const fetchMock = vi.fn(async () => jsonResponse({ d: { Url: 'x', HttpStatus: 0, LastCrawledDate: '/Date(-62135596800000)/', DiscoveryDate: '/Date(-62135596800000)/' } }));
+    const info = await new BingClient({ apiKey: 'k', fetch: fetchMock as unknown as typeof fetch }).getUrlInfo('https://www.esempio.it/', 'https://www.esempio.it/nuova');
+    expect(info).toMatchObject({ known: false, httpStatus: null, lastCrawled: null });
+  });
+});
+

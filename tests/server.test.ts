@@ -31,6 +31,7 @@ describe('server MCP', () => {
       'bing_list_sites',
       'bing_page_stats',
       'bing_query_stats',
+      'bing_url_info',
       'cf_ai_crawlers',
       'cf_errors',
       'cf_traffic',

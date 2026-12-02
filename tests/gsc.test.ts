@@ -78,3 +78,34 @@ describe('errori di Google tradotti per Search Console (issue #5)', () => {
     expect((await errorOf(500, 'Backend Error')).code).toBe('UPSTREAM_ERROR');
   });
 });
+
+describe('oltre 25.000 righe (issue #4)', () => {
+  it('ripete la richiesta aumentando startRow finché arrivano righe', async () => {
+    const sizes = [25_000, 25_000, 1_234];
+    const starts: number[] = [];
+    const api = { searchanalytics: { query: async (p: { requestBody: { startRow: number; rowLimit: number } }) => {
+      starts.push(p.requestBody.startRow);
+      const n = sizes[starts.length - 1] ?? 0;
+      return { data: { rows: Array.from({ length: n }, (_, i) => ({ keys: [`q${p.requestBody.startRow + i}`], clicks: 1, impressions: 1, ctr: 1, position: 1 })) } };
+    } } };
+    const client = new GscClient(undefined, api as unknown as searchconsole_v1.Searchconsole);
+    const r = await client.queryAll({ ...base, dimensions: ['query'] });
+    expect(starts).toEqual([0, 25_000, 50_000]);
+    expect(r).toMatchObject({ requests: 3, truncated: false });
+    expect(r.rows).toHaveLength(51_234);
+    expect(r.rows[50_000]!.keys.query).toBe('q50000');
+  });
+
+  it('si ferma al tetto e lo segnala', async () => {
+    const limits: number[] = [];
+    const api = { searchanalytics: { query: async (p: { requestBody: { rowLimit: number } }) => {
+      limits.push(p.requestBody.rowLimit);
+      return { data: { rows: Array.from({ length: p.requestBody.rowLimit }, () => ({ keys: ['x'], clicks: 1, impressions: 1, ctr: 1, position: 1 })) } };
+    } } };
+    const client = new GscClient(undefined, api as unknown as searchconsole_v1.Searchconsole);
+    const r = await client.queryAll({ ...base, dimensions: ['query'] }, 30_000);
+    expect(limits).toEqual([25_000, 5_000]);
+    expect(r).toMatchObject({ truncated: true, requests: 2 });
+    expect(r.rows).toHaveLength(30_000);
+  });
+});

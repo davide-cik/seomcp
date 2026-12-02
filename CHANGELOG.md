@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.72 — 2026-12-02
+
+- **`bing_url_info`** (issue #2): stato di un URL nell'indice di Bing con `GetUrlInfo` (scoperta, ultima scansione, risposta HTTP, dimensione, link, URL figli per `domain:`), con il secondo tentativo con l'URL tra virgolette come nell'esempio ufficiale. 37 tool.
+- **Search Console oltre 25.000 righe** (issue #4): `GscClient.queryAll()` ripete la richiesta aumentando `startRow` fino a un tetto (default 100.000); in `gsc_performance` le opzioni `fetchAll` e `maxRows`.
+
 ## 0.1.71 — 2026-12-02
 
 - Test della traduzione degli errori di Google per Search Console (401, 403, 429, errore generico) passando da `GscClient` (issue #5).

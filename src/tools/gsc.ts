@@ -82,6 +82,9 @@ export function registerGscTools(server: McpServer, ctx: ToolContext): void {
         ...multiShape,
         searchType,
         rowLimit: z.number().int().min(1).max(GSC_MAX_ROWS).default(100),
+        fetchAll: z.boolean().default(false)
+          .describe('true: tutte le righe oltre il limite di 25.000 per richiesta, con più richieste, fino a maxRows. Molte righe occupano molto spazio: usalo per esportazioni e analisi complete, non per una panoramica.'),
+        maxRows: z.number().int().min(1).max(1_000_000).default(100_000).describe('Tetto di righe con fetchAll (default 100.000), per non esaurire la quota.'),
       },
       annotations: { readOnlyHint: true },
     },
@@ -89,7 +92,8 @@ export function registerGscTools(server: McpServer, ctx: ToolContext): void {
       run(async () => {
         const site = resolveSite(args.siteUrl, ctx.defaults.gscSite, 'gsc');
         const range = rangeFor(args);
-        const { rows, metadata } = await ctx.gsc().queryWithMetadata({
+        const gsc = ctx.gsc();
+        const request = {
           siteUrl: site,
           ...range,
           dimensions: args.dimensions,
@@ -98,7 +102,9 @@ export function registerGscTools(server: McpServer, ctx: ToolContext): void {
           dataState: args.dataState,
           searchType: args.searchType,
           rowLimit: args.rowLimit,
-        });
+        };
+        const all = args.fetchAll ? await gsc.queryAll(request, args.maxRows) : null;
+        const { rows, metadata } = all ?? (await gsc.queryWithMetadata(request));
         const usesBranded = args.dimensions.includes('brandedClassification') || args.filters?.some((f) => f.dimension === 'brandedClassification');
         return {
           siteUrl: site,
@@ -106,6 +112,7 @@ export function registerGscTools(server: McpServer, ctx: ToolContext): void {
           dimensions: args.dimensions,
           searchType: args.searchType,
           rowCount: rows.length,
+          ...(all ? { requests: all.requests, truncated: all.truncated } : {}),
           rows,
           ...(Object.keys(metadata).length ? { incompleteData: metadata } : {}),
           ...(usesBranded ? { note: BRANDED_NOTE } : {}),

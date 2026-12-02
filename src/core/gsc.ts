@@ -38,6 +38,27 @@ export class GscClient {
     return (await this.queryWithMetadata(params)).rows;
   }
 
+  /**
+   * Tutte le righe oltre il limite di 25.000 per richiesta: ripete la query aumentando startRow
+   * finché arrivano righe, fino a maxRows (default 100.000, per non esaurire la quota).
+   */
+  async queryAll(params: GscQueryParams, maxRows = 100_000): Promise<{ rows: PerformanceRow[]; metadata: GscQueryMetadata; truncated: boolean; requests: number }> {
+    const rows: PerformanceRow[] = [];
+    let metadata: GscQueryMetadata = {};
+    let requests = 0;
+    let startRow = params.startRow ?? 0;
+    for (;;) {
+      const pageSize = Math.min(GSC_MAX_ROWS, maxRows - rows.length);
+      if (pageSize <= 0) return { rows, metadata, truncated: true, requests };
+      const page = await this.queryWithMetadata({ ...params, startRow, rowLimit: pageSize });
+      requests++;
+      if (requests === 1) metadata = page.metadata;
+      rows.push(...page.rows);
+      if (page.rows.length < pageSize) return { rows, metadata, truncated: false, requests };
+      startRow += page.rows.length;
+    }
+  }
+
   /** Come query(), più i metadati sui dati ancora parziali (con dataState "all" o "hourly_all"). */
   async queryWithMetadata(params: GscQueryParams): Promise<{ rows: PerformanceRow[]; metadata: GscQueryMetadata }> {
     if (!isIsoDate(params.startDate) || !isIsoDate(params.endDate)) {

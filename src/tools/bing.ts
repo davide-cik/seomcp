@@ -221,4 +221,28 @@ export function registerBingTools(server: McpServer, ctx: ToolContext): void {
         };
       }),
   );
+
+  server.registerTool(
+    'bing_url_info',
+    {
+      title: 'Bing: stato di un URL nell’indice',
+      description:
+        "Stato di un URL nell'indice di Bing (l'equivalente di gsc_inspect_url): se Bing lo conosce, quando lo ha scoperto e scansionato l'ultima volta, l'ultima risposta HTTP, la dimensione, i link che lo raggiungono. Con url \"domain:esempio.it\" restituisce i dati dell'intero dominio, con il numero di URL figli.",
+      inputSchema: {
+        siteUrl,
+        url: z.string().min(3).describe('URL completo della pagina, oppure "domain:esempio.it" per l\'intero dominio.'),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    (args) =>
+      run(async () => {
+        const site = resolveSite(args.siteUrl, ctx.defaults.bingSite, 'bing');
+        const info = await ctx.bing().getUrlInfo(site, args.url);
+        return {
+          siteUrl: site,
+          ...info,
+          ...(info.known ? {} : { note: "Bing non ha dati su questo URL: non lo ha ancora scoperto, oppure non appartiene al sito indicato. Controlla che l'URL sia raggiungibile, nella sitemap e linkato da altre pagine." }),
+        };
+      }),
+  );
 }

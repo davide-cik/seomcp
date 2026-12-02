@@ -6,7 +6,7 @@
 
 [🇮🇹 Versione italiana](README.md) · [Website](https://seomcp.contentisking.guru) · [npm](https://www.npmjs.com/package/@contentisking/seomcp) · [MIT](LICENSE) license
 
-`seomcp` is an [MCP](https://modelcontextprotocol.io) server that lets your AI assistant (Claude, ChatGPT, GitHub Copilot, Gemini CLI, Mistral Vibe and other MCP clients) read your sites' data from Search Console, Google Analytics 4, Bing Webmaster Tools, Cloudflare, PageSpeed Insights and the Chrome UX Report, and analyze public pages: AI crawler access, structured data, redirects, canonicals, sitemaps and broken links. **36 tools and 25 prompts, all read-only.** Ask things like:
+`seomcp` is an [MCP](https://modelcontextprotocol.io) server that lets your AI assistant (Claude, ChatGPT, GitHub Copilot, Gemini CLI, Mistral Vibe and other MCP clients) read your sites' data from Search Console, Google Analytics 4, Bing Webmaster Tools, Cloudflare, PageSpeed Insights and the Chrome UX Report, and analyze public pages: AI crawler access, structured data, redirects, canonicals, sitemaps and broken links. **37 tools and 25 prompts, all read-only.** Ask things like:
 
 > Which queries rank in positions 4-20 over the last 90 days, and which pages should I optimize first?
 >
@@ -22,14 +22,14 @@
 - **Small, readable codebase.** About 7,700 lines of TypeScript in [`src/`](src), easy to audit before you install it.
 - **No misuse of the Google Indexing API**, which Google reserves for job postings and livestreams.
 
-## Tools (36)
+## Tools (37)
 
 | Tool | What it does |
 |---|---|
 | `seomcp_status` | Checks what is configured and explains what is missing |
 | `seomcp_guida` | What can I ask: prompts grouped by goal, with requirements and the equivalent plain question |
 | `gsc_list_sites` | Accessible Search Console properties |
-| `gsc_performance` | Clicks, impressions, CTR and position by query, page, country, device, date or hour, with filters; branded vs non-branded (Google's classification), Google Lens and Circle to Search, several countries or devices at once |
+| `gsc_performance` | Clicks, impressions, CTR and position by query, page, country, device, date or hour, with filters; branded vs non-branded (Google's classification), Google Lens and Circle to Search, several countries or devices at once; beyond 25,000 rows with `fetchAll` |
 | `gsc_compare_periods` | Compare against the previous period or the year before: losers and gainers |
 | `gsc_striking_distance` | "Striking distance" queries (positions 4-20), sorted by potential |
 | `gsc_question_queries` | AEO: real user questions (how, what, why, how much, which…) with type, page, impressions, CTR and position |
@@ -58,6 +58,7 @@
 | `bing_page_stats` | Bing performance by page |
 | `bing_keyword_stats` | Keyword search volume (defaults to Italy / Italian; set `country` and `language` for other markets) |
 | `bing_inbound_links` | Inbound links according to Bing: most linked pages, referring sites, anchor texts (current snapshot) |
+| `bing_url_info` | A URL's status in the Bing index: discovered, last crawled, HTTP status, links (also for a whole domain) |
 | `bing_crawl` | Crawling according to Bing: pages in the index, responses, errors and URLs with issues |
 | `cf_traffic` | Cloudflare: real visits and page views, including visitors who reject cookies |
 | `cf_ai_crawlers` | Cloudflare: AI crawlers that actually visit, which pages and which responses |

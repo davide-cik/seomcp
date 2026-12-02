@@ -119,6 +119,36 @@ export class BingClient {
     return details;
   }
 
+  /**
+   * Stato di un URL nell'indice di Bing (GetUrlInfo): l'equivalente di gsc_inspect_url.
+   * Accetta anche "domain:esempio.it" per i dati dell'intero dominio. Come per GetUrlLinks,
+   * se Bing rifiuta l'URL così com'è si riprova nella forma JSON tra virgolette dell'esempio ufficiale.
+   */
+  async getUrlInfo(siteUrl: string, url: string): Promise<BingUrlInfo> {
+    let data: RawUrlInfo | null;
+    try {
+      data = await this.get<RawUrlInfo | null>('GetUrlInfo', { siteUrl, url });
+    } catch (err) {
+      if (!/InvalidUrl|ErrorCode 7/i.test((err as Error).message)) throw err;
+      data = await this.get<RawUrlInfo | null>('GetUrlInfo', { siteUrl, url: JSON.stringify(url) });
+    }
+    const date = (v?: string) => {
+      const d = v ? parseBingDate(v) : '';
+      return d && !d.startsWith('0001') ? d : null;
+    };
+    return {
+      url: data?.Url ?? url,
+      isPage: data?.IsPage ?? null,
+      httpStatus: data?.HttpStatus || null,
+      lastCrawled: date(data?.LastCrawledDate),
+      discovered: date(data?.DiscoveryDate),
+      documentSize: data?.DocumentSize ?? null,
+      anchorCount: data?.AnchorCount ?? null,
+      childUrls: data?.TotalChildUrlCount ?? null,
+      known: !!(data && (date(data.LastCrawledDate) || date(data.DiscoveryDate))),
+    };
+  }
+
   /** Statistiche di scansione giorno per giorno, ultimi 6 mesi circa (GetCrawlStats). */
   async getCrawlStats(siteUrl: string): Promise<BingCrawlStats[]> {
     const data = await this.get<RawCrawlStats[]>('GetCrawlStats', { siteUrl });
@@ -190,6 +220,35 @@ export class BingClient {
     }
     return body?.d as T;
   }
+}
+
+export interface BingUrlInfo {
+  url: string;
+  /** true per una pagina, false per una cartella o un dominio. */
+  isPage: boolean | null;
+  /** Ultima risposta HTTP vista da Bing (null se non disponibile). */
+  httpStatus: number | null;
+  lastCrawled: string | null;
+  discovered: string | null;
+  /** Dimensione del documento in byte. */
+  documentSize: number | null;
+  /** Link (anchor) verso l'URL contati da Bing. */
+  anchorCount: number | null;
+  /** URL figli, per una cartella o un dominio. */
+  childUrls: number | null;
+  /** Bing conosce l'URL (lo ha scoperto o scansionato). */
+  known: boolean;
+}
+
+interface RawUrlInfo {
+  Url?: string;
+  IsPage?: boolean;
+  HttpStatus?: number;
+  LastCrawledDate?: string;
+  DiscoveryDate?: string;
+  DocumentSize?: number;
+  AnchorCount?: number;
+  TotalChildUrlCount?: number;
 }
 
 export interface BingCrawlStats {

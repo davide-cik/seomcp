@@ -6,7 +6,7 @@
 
 [🇬🇧 English version](README.en.md) · [Sito](https://seomcp.contentisking.guru) · [npm](https://www.npmjs.com/package/@contentisking/seomcp) · Licenza [MIT](LICENSE)
 
-`seomcp` è un server [MCP](https://modelcontextprotocol.io) che permette al tuo assistente AI (Claude, ChatGPT, GitHub Copilot, Gemini CLI, Mistral Vibe e altri client MCP) di leggere i dati dei tuoi siti da Search Console, Google Analytics 4, Bing Webmaster Tools, Cloudflare, PageSpeed Insights e Chrome UX Report, e di analizzare le pagine pubbliche: accesso dei crawler AI, dati strutturati, redirect, canonical, sitemap e link rotti. **36 tool e 25 prompt, tutti in sola lettura.** Così puoi chiedere, in italiano:
+`seomcp` è un server [MCP](https://modelcontextprotocol.io) che permette al tuo assistente AI (Claude, ChatGPT, GitHub Copilot, Gemini CLI, Mistral Vibe e altri client MCP) di leggere i dati dei tuoi siti da Search Console, Google Analytics 4, Bing Webmaster Tools, Cloudflare, PageSpeed Insights e Chrome UX Report, e di analizzare le pagine pubbliche: accesso dei crawler AI, dati strutturati, redirect, canonical, sitemap e link rotti. **37 tool e 25 prompt, tutti in sola lettura.** Così puoi chiedere, in italiano:
 
 > Quali query sono in posizione 4-20 negli ultimi 90 giorni, e quali pagine dovrei ottimizzare per prime?
 >
@@ -26,14 +26,14 @@ Affidare le credenziali di Search Console a uno strumento è una decisione seria
 - **Codice piccolo e leggibile.** Circa 7.700 righe di TypeScript in [`src/`](src): leggerlo prima di installarlo è alla portata di chiunque.
 - **Nessun uso improprio della Google Indexing API**, che Google riserva alle offerte di lavoro e alle dirette video.
 
-## Tool disponibili (36)
+## Tool disponibili (37)
 
 | Tool | Cosa fa |
 |---|---|
 | `seomcp_status` | Verifica cosa è configurato e spiega cosa manca |
 | `seomcp_guida` | Cosa posso chiedere: i prompt divisi per obiettivo, con cosa serve e la domanda equivalente |
 | `gsc_list_sites` | Proprietà Search Console accessibili |
-| `gsc_performance` | Clic, impressioni, CTR e posizione per query, pagina, paese, dispositivo, data o ora, con filtri; brand e non brand (classificazione di Google), Google Lens e Cerchia e cerca, più paesi o dispositivi insieme |
+| `gsc_performance` | Clic, impressioni, CTR e posizione per query, pagina, paese, dispositivo, data o ora, con filtri; brand e non brand (classificazione di Google), Google Lens e Cerchia e cerca, più paesi o dispositivi insieme; oltre 25.000 righe con `fetchAll` |
 | `gsc_compare_periods` | Confronto con il periodo precedente o con l'anno prima: cali e crescite |
 | `gsc_striking_distance` | Query "a distanza di tiro" (posizione 4-20) ordinate per potenziale |
 | `gsc_question_queries` | AEO: le domande vere degli utenti (come, cosa, perché, quanto, quale…) con tipo, pagina, impressioni, CTR e posizione |
@@ -62,6 +62,7 @@ Affidare le credenziali di Search Console a uno strumento è una decisione seria
 | `bing_page_stats` | Performance per pagina su Bing |
 | `bing_keyword_stats` | Volumi di ricerca di una keyword (default Italia / italiano) |
 | `bing_inbound_links` | Link in entrata secondo Bing: pagine più linkate, siti di provenienza, testi dei link (fotografia attuale) |
+| `bing_url_info` | Stato di un URL nell'indice di Bing: scoperto, ultima scansione, risposta HTTP, link (anche per un intero dominio) |
 | `bing_crawl` | Scansione secondo Bing: pagine nell'indice, risposte, errori e URL con problemi |
 | `cf_traffic` | Cloudflare: visite e pagine viste reali, anche di chi rifiuta i cookie |
 | `cf_ai_crawlers` | Cloudflare: crawler AI che passano davvero, su quali pagine e con quali risposte |
