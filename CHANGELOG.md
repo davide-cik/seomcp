@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.79 — 2026-12-02
+
+- 0.1.78 pubblicata su npm: versione aggiornata su sito e SEO Audit.
+
 ## 0.1.78 — 2026-12-02
 
 - **Tre prompt**: `visite-reali` (visite di Cloudflare contro sessioni di Analytics, giorno per giorno: quanto traffico non vede Analytics), `link-in-entrata` (link in entrata secondo Bing accanto al traffico da Google: pagine forti e pagine da promuovere) e `schede-prodotto` (dati strutturati Product, immagini, velocità reale e ricavi organici delle schede di un e-commerce). 33 prompt.
