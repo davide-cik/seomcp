@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.80 — 2026-12-02
+
+- **Archivio di domande: da 108 a 120** (37 senza credenziali), con le domande dei prompt e dei tool più recenti: pagina non indicizzata, redirect per i 404 con traffico, dati ora per ora, mercati esteri, traffico che Analytics non vede, domande degli utenti (`gsc_question_queries`) e risposta in apertura (`aeo_answer_check`), schede prodotto con più ricavi, insight di Lighthouse 13, stato degli URL e salute su Bing (`bing_url_info`). La domanda "prima del lancio" ora verifica anche la risposta alla domanda principale.
+
 ## 0.1.79 — 2026-12-02
 
 - 0.1.78 pubblicata su npm: versione aggiornata su sito e SEO Audit.

@@ -17,10 +17,10 @@ Domande lunghe che combinano più fonti: utili per un cliente, per il capo o per
     - Tool: `gsc_compare_periods`, `geo_page_sections`, `crux_query`
     - Risposta: Per ogni pagina in calo, una diagnosi e le modifiche.
 
-4. **Sto per pubblicare una nuova pagina su https://www.esempio.it/nuova/: controllala prima del lancio (tecnico, dati strutturati, citabilità) e dammi una checklist.**
+4. **Sto per pubblicare una nuova pagina su https://www.esempio.it/nuova/: controllala prima del lancio (tecnico, dati strutturati, citabilità, risposta alla domanda principale) e dammi una checklist.**
     - Serve: nessuna credenziale
-    - Tool: `tech_page_audit`, `schema_validate`, `geo_page_metrics`
-    - Risposta: Una checklist di pubblicazione con quello che manca.
+    - Tool: `tech_page_audit`, `schema_validate`, `geo_page_metrics`, `aeo_answer_check`
+    - Risposta: Una checklist divisa tra correzioni che bloccano il lancio e miglioramenti da fare dopo.
 
 5. **Ho appena fatto la migrazione del sito: controlla redirect, canonical, sitemap e indicizzazione delle 5 pagine più importanti, e confronta il traffico prima e dopo.**
     - Serve: Search Console

@@ -47,6 +47,16 @@ Bing conta anche per le AI: le sue ricerche alimentano Copilot e altri assistent
     - Tool: `bing_crawl`
     - Risposta: L'andamento della scansione con i giorni anomali e gli errori del server.
 
+10. **Bing conosce la home e le mie 5 pagine principali? Quando le ha scansionate l'ultima volta e con quale risposta?**
+    - Serve: Bing Webmaster Tools
+    - Tool: `bing_url_info`
+    - Risposta: Pagina per pagina: presente o no nell'indice di Bing, data e risposta dell'ultima scansione.
+
+11. **Fammi un controllo di salute del sito su Bing: pagine nell'indice, errori di scansione, pagine importanti bloccate e link in entrata.**
+    - Serve: Bing Webmaster Tools
+    - Tool: `bing_crawl`, `bing_url_info`, `bing_inbound_links`
+    - Risposta: Una tabella dei problemi con quanti URL coinvolgono e le correzioni in ordine.
+
 ---
 
 Questo file è generato da `src/library/domande.ts` con `npm run domande`: modifica lì le domande. In seomcp le stesse domande sono disponibili come risorse MCP (`seomcp://domande`).

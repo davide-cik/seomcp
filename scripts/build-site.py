@@ -866,6 +866,9 @@ def tools_page() -> str:
 # Novità per la pagina /novita/, dalla più recente. Ogni voce: (data, titolo, testo, link, nomi di tool o prompt).
 # Se uno dei nomi è in IN_ARRIVO la voce mostra il badge "in arrivo". Va aggiornata a ogni funzionalità nuova.
 NOVITA = [
+    ("2026-12-02", "120 domande pronte",
+     "L'archivio di domande da copiare nell'assistente passa a 120, con quelle dei prompt nuovi: perché una pagina non è su Google, i redirect per gli errori 404, i dati ora per ora, i mercati esteri, il traffico che Analytics non vede, le domande degli utenti e se la pagina risponde, gli insight di Lighthouse, la salute su Bing.",
+     [], []),
     ("2026-12-02", "Traffico reale, link in entrata e schede prodotto",
      "«Quanto traffico non vede Analytics?» confronta le visite di Cloudflare con le sessioni di Analytics. «Chi mi linka?» legge i link in entrata secondo Bing accanto al traffico da Google. «Schede prodotto» controlla dati strutturati, immagini, velocità e ricavi delle schede di un e-commerce.",
      [("/prompt/#visite-reali", "I nuovi prompt")], []),

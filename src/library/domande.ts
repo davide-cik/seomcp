@@ -67,6 +67,9 @@ export const TEMI: Tema[] = [
       q('Il calo di clic delle ultime settimane dipende da meno impressioni, da un CTR più basso o da posizioni peggiori?', ['search-console'], ['gsc_compare_periods', 'gsc_performance'], 'Una diagnosi del calo scomposta tra impressioni, CTR e posizione.'),
       q('Quali pagine hanno guadagnato più clic nelle ultime 4 settimane, e cosa hanno in comune?', ['search-console'], ['gsc_compare_periods'], 'Le pagine in crescita con le query che le spingono e un\'ipotesi sul perché.'),
       q('Il traffico cala nel fine settimana o in certi giorni? Mostrami i clic giorno per giorno delle ultime 8 settimane.', ['search-console'], ['gsc_performance'], 'L\'andamento giornaliero con gli schemi che si ripetono di settimana in settimana.'),
+      q('Com\'è andata oggi su Google rispetto a ieri, ora per ora? Dimmi anche fino a che ora i dati sono completi.', ['search-console'], ['gsc_performance'], 'Clic e impressioni ora per ora degli ultimi giorni, con l\'ultima ora ancora parziale segnalata.'),
+      q('Come vado in Germania, Francia e Spagna rispetto all\'Italia, solo su mobile? Confronta clic, CTR e posizione per paese.', ['search-console'], ['gsc_performance', 'gsc_compare_periods'], 'Una tabella per paese, con i mercati dove il sito cresce e quelli dove perde.'),
+      q('Quanta parte del traffico reale non arriva in Google Analytics? Confronta giorno per giorno le visite di Cloudflare con le sessioni delle ultime 4 settimane.', ['cloudflare', 'analytics'], ['cf_traffic', 'ga_report'], 'Il rapporto tra le due fonti come intervallo, i giorni anomali e cosa controllare (banner dei cookie, tag mancanti).'),
     ],
   },
   {
@@ -85,6 +88,7 @@ export const TEMI: Tema[] = [
       q('Ci sono query che portano impressioni a una pagina che non è la più adatta a rispondere? Indicami quale pagina dovrebbe posizionarsi.', ['search-console'], ['gsc_performance', 'geo_page_sections'], 'Le coppie query-pagina sbagliate, con la pagina giusta e cosa cambiare.'),
       q('Quali pagine hanno perso posizioni ma non impressioni negli ultimi 3 mesi? Sono le prime da aggiornare.', ['search-console'], ['gsc_compare_periods'], 'Pagine ancora richieste ma in discesa, ordinate per clic a rischio.'),
       q('Per le query in posizione 4-10 su Google, come va lo stesso sito su Bing? Dove conviene lavorare prima?', ['search-console', 'bing'], ['gsc_striking_distance', 'bing_query_stats'], 'Le query vicine alla vetta sui due motori, con le priorità.'),
+      q('Quali domande fanno le persone su Google per arrivare al sito? Raggruppale per tipo e dimmi quali hanno molte impressioni ma pochi clic.', ['search-console'], ['gsc_question_queries'], 'Le domande per tipo (come, quanto, perché…) con pagina, impressioni, CTR e la forma di risposta più adatta.'),
     ],
   },
   {
@@ -104,6 +108,8 @@ export const TEMI: Tema[] = [
       q('Quante pagine del sito ha nell\'indice Bing, e il numero cresce o cala negli ultimi mesi?', ['bing'], ['bing_crawl'], 'Pagine nell\'indice di Bing all\'inizio e alla fine del periodo, con l\'andamento della scansione.'),
       q('Bing segnala pagine importanti bloccate da robots.txt o che rispondono con errori?', ['bing'], ['bing_crawl'], 'Gli URL con problemi secondo Bing, a partire da quelli con più link interni.'),
       q('Le 10 pagine con più clic sono tutte indicizzate, con il canonical giusto e presenti nella sitemap?', ['search-console', 'nessuna'], ['gsc_performance', 'gsc_inspect_url', 'tech_site_check'], 'Per ogni pagina: indicizzazione, canonical scelto da Google e presenza nella sitemap.'),
+      q('Perché https://www.esempio.it/servizi/ non compare su Google? Controlla indicizzazione, noindex, canonical, sitemap e link interni, e confronta con Bing.', ['search-console'], ['gsc_inspect_url', 'tech_page_audit', 'tech_site_check', 'bing_url_info'], 'La causa più probabile con la prova che la sostiene, e i passi da fare in ordine.'),
+      q('Quali pagine rispondono 404 ai visitatori ma avevano traffico da Google? Preparami i redirect 301 da creare.', ['cloudflare', 'search-console'], ['cf_errors', 'gsc_performance', 'tech_page_audit'], 'L\'elenco vecchio URL → nuovo URL pronto da copiare, con le destinazioni verificate.'),
     ],
   },
   {
@@ -129,6 +135,8 @@ export const TEMI: Tema[] = [
       q('Quali pagine danno la risposta subito e quali la nascondono in fondo? Analizza la home di https://www.esempio.it e le 3 guide principali.', ['nessuna'], ['geo_page_metrics'], 'La risposta in apertura pagina per pagina, con le riscritture più urgenti.'),
       q('Le pagine più visitate dagli assistenti AI hanno autore, data di aggiornamento e dati strutturati?', ['analytics', 'nessuna'], ['ga_ai_referrals', 'geo_page_metrics'], 'Le pagine che le AI già citano, con i segnali di autorevolezza che mancano.'),
       q('Se blocco GPTBot ma lascio OAI-SearchBot e ChatGPT-User, cosa cambia per il mio sito? Verifica cosa dice oggi il mio robots.txt.', ['nessuna'], ['geo_ai_access'], 'La differenza tra addestramento e risposte, con le righe di robots.txt da usare.'),
+      q('La pagina https://www.esempio.it/guida/ risponde subito alla domanda "quanto costa un impianto fotovoltaico", nella forma che un assistente AI può citare?', ['nessuna'], ['aeo_answer_check'], 'Dove si trova la risposta, se ha la forma giusta per quel tipo di domanda e come riscrivere l\'apertura.'),
+      q('Per le 5 domande con più impressioni su Google, la pagina che si posiziona dà la risposta in apertura? Dove no, riscrivimi il primo paragrafo.', ['search-console'], ['gsc_question_queries', 'aeo_answer_check'], 'Domanda per domanda: risposta presente o no, e il paragrafo d\'apertura riscritto dove manca.'),
     ],
   },
   {
@@ -146,6 +154,7 @@ export const TEMI: Tema[] = [
       q('Scrivimi il JSON-LD FAQPage per https://www.esempio.it/servizio/ usando solo domande e risposte già presenti nella pagina, e validalo.', ['nessuna'], ['geo_page_sections', 'schema_validate'], 'Il codice pronto e validato, con la nota che Google mostra le FAQ come risultato avanzato solo per pochi siti.'),
       q('La pagina dell\'evento https://www.esempio.it/evento/ ha tutti i campi richiesti da Google: data, luogo, stato e biglietti?', ['nessuna'], ['schema_validate'], 'I campi obbligatori e consigliati per l\'evento, con quelli mancanti.'),
       q('Per un\'attività locale: il JSON-LD LocalBusiness della home ha indirizzo, telefono, orari e coordinate coerenti con la pagina?', ['nessuna'], ['schema_validate'], 'I dati dell\'attività controllati e il JSON-LD corretto.'),
+      q('Quali schede prodotto portano più ricavi dalla ricerca organica? Controlla che abbiano dati strutturati Product completi e immagini che non rallentano la pagina.', ['analytics', 'api-key'], ['ga_organic_landing_pages', 'schema_validate', 'crux_query'], 'Le schede in ordine di ricavi, con quello che manca nei dati strutturati e il JSON-LD corretto.'),
     ],
   },
   {
@@ -161,6 +170,7 @@ export const TEMI: Tema[] = [
       q('Il test di laboratorio e i dati reali degli utenti dicono la stessa cosa? Se no, perché?', ['api-key'], ['psi_analyze', 'crux_query'], 'Le differenze tra laboratorio e campo, spiegate.'),
       q('Tra le pagine con più clic da Google, quali non superano i Core Web Vitals? Partiamo dalle peggiori tra le più visitate.', ['search-console', 'api-key'], ['gsc_performance', 'crux_query'], 'Le pagine importanti con LCP, INP e CLS da migliorare, in ordine di traffico.'),
       q('L\'INP del sito è peggiorato dopo l\'ultimo aggiornamento? Guarda l\'andamento delle ultime 10 settimane.', ['api-key'], ['crux_history'], 'La serie settimanale dell\'INP con il momento in cui è cambiato.'),
+      q('Nel test PageSpeed di https://www.esempio.it/ quali insight di Lighthouse non sono superati, e quanto fa risparmiare ciascuno su LCP e FCP?', ['api-key'], ['psi_analyze'], 'Gli insight non superati in ordine di risparmio, con i millisecondi per metrica e la correzione.'),
     ],
   },
   {
@@ -194,6 +204,8 @@ export const TEMI: Tema[] = [
       q('Quanto vale la keyword "hotel firenze" in Spagna su Bing?', ['bing'], ['bing_keyword_stats'], 'Il volume nel mercato indicato invece di quello predefinito.'),
       q('Quali pagine hanno molti link in entrata secondo Bing ma pochi clic da Google? Sono pagine forti da valorizzare.', ['bing', 'search-console'], ['bing_inbound_links', 'gsc_performance'], 'Pagine con autorità ma poco traffico, con cosa migliorare.'),
       q('Bing ha scansionato meno pagine del solito nelle ultime settimane? Ci sono stati picchi di errori 5xx?', ['bing'], ['bing_crawl'], 'L\'andamento della scansione con i giorni anomali e gli errori del server.'),
+      q('Bing conosce la home e le mie 5 pagine principali? Quando le ha scansionate l\'ultima volta e con quale risposta?', ['bing'], ['bing_url_info'], 'Pagina per pagina: presente o no nell\'indice di Bing, data e risposta dell\'ultima scansione.'),
+      q('Fammi un controllo di salute del sito su Bing: pagine nell\'indice, errori di scansione, pagine importanti bloccate e link in entrata.', ['bing'], ['bing_crawl', 'bing_url_info', 'bing_inbound_links'], 'Una tabella dei problemi con quanti URL coinvolgono e le correzioni in ordine.'),
     ],
   },
   {
@@ -204,7 +216,7 @@ export const TEMI: Tema[] = [
       q('Preparami un report mensile per il cliente: andamento su Google, pagine e query migliori e peggiori, conversioni organiche, tre azioni per il mese prossimo. Scrivilo in modo comprensibile per chi non fa SEO.', ['search-console', 'analytics'], ['gsc_compare_periods', 'gsc_performance', 'ga_organic_landing_pages'], 'Un report pronto da inviare, con numeri e azioni.'),
       q('Fai un check-up completo di https://www.esempio.it: tecnico, dati strutturati, prestazioni e accesso delle AI. Chiudi con una tabella di interventi ordinata per impatto e fatica.', ['nessuna', 'api-key'], ['tech_page_audit', 'tech_site_check', 'schema_validate', 'psi_analyze', 'geo_ai_access'], 'Una tabella di interventi con priorità.'),
       q('Confronta, poi approfondisci: trova le 3 pagine che calano di più su Google, leggile, controlla i loro Core Web Vitals e proponi cosa cambiare in ciascuna.', ['search-console', 'nessuna', 'api-key'], ['gsc_compare_periods', 'geo_page_sections', 'crux_query'], 'Per ogni pagina in calo, una diagnosi e le modifiche.'),
-      q('Sto per pubblicare una nuova pagina su https://www.esempio.it/nuova/: controllala prima del lancio (tecnico, dati strutturati, citabilità) e dammi una checklist.', ['nessuna'], ['tech_page_audit', 'schema_validate', 'geo_page_metrics'], 'Una checklist di pubblicazione con quello che manca.'),
+      q('Sto per pubblicare una nuova pagina su https://www.esempio.it/nuova/: controllala prima del lancio (tecnico, dati strutturati, citabilità, risposta alla domanda principale) e dammi una checklist.', ['nessuna'], ['tech_page_audit', 'schema_validate', 'geo_page_metrics', 'aeo_answer_check'], 'Una checklist divisa tra correzioni che bloccano il lancio e miglioramenti da fare dopo.'),
       q('Ho appena fatto la migrazione del sito: controlla redirect, canonical, sitemap e indicizzazione delle 5 pagine più importanti, e confronta il traffico prima e dopo.', ['search-console', 'nessuna'], ['tech_page_audit', 'tech_site_check', 'gsc_inspect_url', 'gsc_compare_periods'], 'Un controllo post migrazione con i problemi trovati e l\'effetto sul traffico.'),
       q('Scegli le 10 query con più potenziale, verifica su Bing quanto sono cercate e dimmi quali contenuti scrivere o aggiornare per prime.', ['search-console', 'bing'], ['gsc_striking_distance', 'bing_keyword_stats'], 'Una lista di contenuti ordinata per potenziale.'),
       q('Riassumi in 5 righe come sta andando il sito questa settimana rispetto alla precedente, per un messaggio al team.', ['search-console', 'analytics'], ['gsc_compare_periods', 'ga_compare_periods'], 'Un breve aggiornamento con i numeri essenziali.'),

@@ -57,6 +57,21 @@ Come va il sito su Google: clic, impressioni, posizioni e confronti tra periodi.
     - Tool: `gsc_performance`
     - Risposta: L'andamento giornaliero con gli schemi che si ripetono di settimana in settimana.
 
+12. **Com'è andata oggi su Google rispetto a ieri, ora per ora? Dimmi anche fino a che ora i dati sono completi.**
+    - Serve: Search Console
+    - Tool: `gsc_performance`
+    - Risposta: Clic e impressioni ora per ora degli ultimi giorni, con l'ultima ora ancora parziale segnalata.
+
+13. **Come vado in Germania, Francia e Spagna rispetto all'Italia, solo su mobile? Confronta clic, CTR e posizione per paese.**
+    - Serve: Search Console
+    - Tool: `gsc_performance`, `gsc_compare_periods`
+    - Risposta: Una tabella per paese, con i mercati dove il sito cresce e quelli dove perde.
+
+14. **Quanta parte del traffico reale non arriva in Google Analytics? Confronta giorno per giorno le visite di Cloudflare con le sessioni delle ultime 4 settimane.**
+    - Serve: token Cloudflare (sola lettura) + Google Analytics 4
+    - Tool: `cf_traffic`, `ga_report`
+    - Risposta: Il rapporto tra le due fonti come intervallo, i giorni anomali e cosa controllare (banner dei cookie, tag mancanti).
+
 ---
 
 Questo file è generato da `src/library/domande.ts` con `npm run domande`: modifica lì le domande. In seomcp le stesse domande sono disponibili come risorse MCP (`seomcp://domande`).

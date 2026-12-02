@@ -52,6 +52,11 @@ JSON-LD validato con il vocabolario ufficiale di schema.org e i requisiti di Goo
     - Tool: `schema_validate`
     - Risposta: I dati dell'attività controllati e il JSON-LD corretto.
 
+11. **Quali schede prodotto portano più ricavi dalla ricerca organica? Controlla che abbiano dati strutturati Product completi e immagini che non rallentano la pagina.**
+    - Serve: Google Analytics 4 + API key Google (PageSpeed e CrUX)
+    - Tool: `ga_organic_landing_pages`, `schema_validate`, `crux_query`
+    - Risposta: Le schede in ordine di ricavi, con quello che manca nei dati strutturati e il JSON-LD corretto.
+
 ---
 
 Questo file è generato da `src/library/domande.ts` con `npm run domande`: modifica lì le domande. In seomcp le stesse domande sono disponibili come risorse MCP (`seomcp://domande`).

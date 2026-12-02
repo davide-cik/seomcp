@@ -57,6 +57,11 @@ Dove si guadagna di più con meno lavoro: query vicine alla prima pagina, CTR ba
     - Tool: `gsc_striking_distance`, `bing_query_stats`
     - Risposta: Le query vicine alla vetta sui due motori, con le priorità.
 
+12. **Quali domande fanno le persone su Google per arrivare al sito? Raggruppale per tipo e dimmi quali hanno molte impressioni ma pochi clic.**
+    - Serve: Search Console
+    - Tool: `gsc_question_queries`
+    - Risposta: Le domande per tipo (come, quanto, perché…) con pagina, impressioni, CTR e la forma di risposta più adatta.
+
 ---
 
 Questo file è generato da `src/library/domande.ts` con `npm run domande`: modifica lì le domande. In seomcp le stesse domande sono disponibili come risorse MCP (`seomcp://domande`).

@@ -62,6 +62,16 @@ Se Google vede e indicizza le pagine giuste, e cosa lo impedisce.
     - Tool: `gsc_performance`, `gsc_inspect_url`, `tech_site_check`
     - Risposta: Per ogni pagina: indicizzazione, canonical scelto da Google e presenza nella sitemap.
 
+13. **Perché https://www.esempio.it/servizi/ non compare su Google? Controlla indicizzazione, noindex, canonical, sitemap e link interni, e confronta con Bing.**
+    - Serve: Search Console
+    - Tool: `gsc_inspect_url`, `tech_page_audit`, `tech_site_check`, `bing_url_info`
+    - Risposta: La causa più probabile con la prova che la sostiene, e i passi da fare in ordine.
+
+14. **Quali pagine rispondono 404 ai visitatori ma avevano traffico da Google? Preparami i redirect 301 da creare.**
+    - Serve: token Cloudflare (sola lettura) + Search Console
+    - Tool: `cf_errors`, `gsc_performance`, `tech_page_audit`
+    - Risposta: L'elenco vecchio URL → nuovo URL pronto da copiare, con le destinazioni verificate.
+
 ---
 
 Questo file è generato da `src/library/domande.ts` con `npm run domande`: modifica lì le domande. In seomcp le stesse domande sono disponibili come risorse MCP (`seomcp://domande`).

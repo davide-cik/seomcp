@@ -42,6 +42,11 @@ Dati reali degli utenti Chrome (quelli che Google usa per il ranking) e test di 
     - Tool: `crux_history`
     - Risposta: La serie settimanale dell'INP con il momento in cui è cambiato.
 
+9. **Nel test PageSpeed di https://www.esempio.it/ quali insight di Lighthouse non sono superati, e quanto fa risparmiare ciascuno su LCP e FCP?**
+    - Serve: API key Google (PageSpeed e CrUX)
+    - Tool: `psi_analyze`
+    - Risposta: Gli insight non superati in ordine di risparmio, con i millisecondi per metrica e la correzione.
+
 ---
 
 Questo file è generato da `src/library/domande.ts` con `npm run domande`: modifica lì le domande. In seomcp le stesse domande sono disponibili come risorse MCP (`seomcp://domande`).

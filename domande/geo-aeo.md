@@ -92,6 +92,16 @@ Come leggono il sito ChatGPT, Perplexity, Gemini e le AI Overviews, e come rende
     - Tool: `geo_ai_access`
     - Risposta: La differenza tra addestramento e risposte, con le righe di robots.txt da usare.
 
+19. **La pagina https://www.esempio.it/guida/ risponde subito alla domanda "quanto costa un impianto fotovoltaico", nella forma che un assistente AI può citare?**
+    - Serve: nessuna credenziale
+    - Tool: `aeo_answer_check`
+    - Risposta: Dove si trova la risposta, se ha la forma giusta per quel tipo di domanda e come riscrivere l'apertura.
+
+20. **Per le 5 domande con più impressioni su Google, la pagina che si posiziona dà la risposta in apertura? Dove no, riscrivimi il primo paragrafo.**
+    - Serve: Search Console
+    - Tool: `gsc_question_queries`, `aeo_answer_check`
+    - Risposta: Domanda per domanda: risposta presente o no, e il paragrafo d'apertura riscritto dove manca.
+
 ---
 
 Questo file è generato da `src/library/domande.ts` con `npm run domande`: modifica lì le domande. In seomcp le stesse domande sono disponibili come risorse MCP (`seomcp://domande`).
