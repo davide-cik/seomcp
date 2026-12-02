@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.73 — 2026-12-02
+
+- 0.1.72 pubblicata su npm: versione aggiornata su sito e SEO Audit.
+
 ## 0.1.72 — 2026-12-02
 
 - **`bing_url_info`** (issue #2): stato di un URL nell'indice di Bing con `GetUrlInfo` (scoperta, ultima scansione, risposta HTTP, dimensione, link, URL figli per `domain:`), con il secondo tentativo con l'URL tra virgolette come nell'esempio ufficiale. 37 tool.
