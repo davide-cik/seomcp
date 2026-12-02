@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.67 — 2026-12-02
+
+- **Search Console, novità dell'API (16 novembre 2026)** in `gsc_performance` e `gsc_compare_periods`: dimensione e filtro `brandedClassification` (ricerche con il brand e senza, secondo Google; solo proprietà idonee, dati dal 21 febbraio 2026), `searchType: webMultimodal` (Google Lens, Cerchia e cerca, immagini caricate), `countries` e `devices` per più paesi o dispositivi in una richiesta (`filterLists`); in `gsc_performance` anche `dataState` e la dimensione `hour` per le ultime ore, con i metadati sui dati ancora parziali. Controlli sui vincoli dell'API con messaggi chiari.
+- I clic e il CTR di AI Overviews e AI Mode (report Generative AI di Search Console dal 1° dicembre 2026) non sono nell'API: le note di `ga_ai_referrals`, dei prompt e della documentazione indicano dove guardarli. Prompt `calo-traffico` e `report-mensile` con la divisione brand/non brand.
+
 ## 0.1.66 — 2026-10-12
 
 - 0.1.65 pubblicata su npm: versione aggiornata su sito e SEO Audit.

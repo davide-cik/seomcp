@@ -27,20 +27,20 @@ Come va il sito su Google: clic, impressioni, posizioni e confronti tra periodi.
     - Tool: `gsc_performance`
     - Risposta: Classifica delle pagine con clic, impressioni, CTR e posizione.
 
-6. **Quanto traffico arriva da Google Immagini e da Discover, e su quali pagine?**
+6. **Quanto traffico arriva da Google Immagini, da Google Lens e Cerchia e cerca, e da Discover, e su quali pagine?**
     - Serve: Search Console
     - Tool: `gsc_performance`
-    - Risposta: I dati per tipo di ricerca immagini e Discover, pagina per pagina.
+    - Risposta: I dati per tipo di ricerca (immagini, multimodale, Discover), pagina per pagina.
 
 7. **Quante visite reali ha avuto il sito negli ultimi 7 giorni secondo Cloudflare, comprese quelle di chi rifiuta i cookie? Confrontale con Google Analytics.**
     - Serve: token Cloudflare (sola lettura) + Google Analytics 4
     - Tool: `cf_traffic`, `ga_report`
     - Risposta: Visite e pagine viste giorno per giorno, con la differenza rispetto ad Analytics.
 
-8. **Quanta parte dei clic viene dal brand? Separa le query che contengono il nome del sito da tutte le altre.**
+8. **Quanta parte dei clic viene da ricerche con il nome del brand? Usa la classificazione di Google e confronta con il mese prima.**
     - Serve: Search Console
-    - Tool: `gsc_performance`
-    - Risposta: Clic e impressioni di brand e non brand, con le quote.
+    - Tool: `gsc_performance`, `gsc_compare_periods`
+    - Risposta: Clic e impressioni brand e non brand con le quote e la variazione; se la proprietà non è idonea alla classificazione di Google, la separazione con il nome del sito.
 
 9. **Il calo di clic delle ultime settimane dipende da meno impressioni, da un CTR più basso o da posizioni peggiori?**
     - Serve: Search Console

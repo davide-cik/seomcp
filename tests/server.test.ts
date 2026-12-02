@@ -72,6 +72,28 @@ describe('server MCP', () => {
     expect(JSON.stringify(res.content)).toContain('Come risolvere');
   });
 
+  it('gsc_performance passa più paesi e dispositivi come filterLists e, per ora, usa gli ultimi giorni fino a oggi', async () => {
+    const calls: Array<Record<string, unknown>> = [];
+    const fakeGsc = {
+      queryWithMetadata: async (p: Record<string, unknown>) => { calls.push(p); return { rows: [], metadata: { firstIncompleteHour: '2026-12-02T08:00:00-08:00' } }; },
+    } as unknown as GscClient;
+    const client = await connect({
+      gsc: () => fakeGsc, bing: notConfigured, ga: notConfigured, pagespeed: notConfigured,
+      defaults: { gscSite: 'sc-domain:esempio.it', country: 'it', language: 'it-IT' }, diagnose: async () => [],
+    });
+    await client.callTool({ name: 'gsc_performance', arguments: { dimensions: ['brandedClassification'], countries: ['ita', 'che'], devices: ['MOBILE'], searchType: 'webMultimodal' } });
+    expect(calls[0]).toMatchObject({
+      searchType: 'webMultimodal',
+      filterLists: [{ dimension: 'country', expressions: ['ita', 'che'] }, { dimension: 'device', expressions: ['MOBILE'] }],
+    });
+    const res = await client.callTool({ name: 'gsc_performance', arguments: { dimensions: ['hour'] } });
+    const data = JSON.parse((res.content as { text: string }[])[0]!.text);
+    const today = new Date().toISOString().slice(0, 10);
+    expect(data.endDate >= new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)).toBe(true);
+    expect(data.endDate <= today).toBe(true);
+    expect(data.incompleteData).toEqual({ firstIncompleteHour: '2026-12-02T08:00:00-08:00' });
+  });
+
   it('gsc_compare_periods calcola i periodi e separa cali e crescite', async () => {
     const calls: { startDate: string; endDate: string; dimensions?: string[] }[] = [];
     const fakeGsc = {

@@ -222,7 +222,7 @@ export function registerGaTools(server: McpServer, ctx: ToolContext): void {
             .slice(0, 20)
             .map(([page, v]) => ({ page, sessions: v.sessions, assistants: [...v.assistants] })),
           note:
-            'Sottostima: le app degli assistenti (ChatGPT, Perplexity…) spesso non passano il referrer e quelle visite finiscono in "Direct". I clic dalle AI Overviews e da AI Mode di Google risultano come google / organic e GA4 non li distingue. Assistenti riconosciuti dalla sorgente della sessione: ' +
+            'Sottostima: le app degli assistenti (ChatGPT, Perplexity…) spesso non passano il referrer e quelle visite finiscono in "Direct". I clic dalle AI Overviews e da AI Mode di Google risultano come google / organic e GA4 non li distingue: da dicembre 2026 Search Console ne mostra clic e CTR nel report Generative AI dell\'interfaccia (non nell\'API). Assistenti riconosciuti dalla sorgente della sessione: ' +
             AI_ASSISTANTS.map((a) => a.assistant).join(', ') +
             '.',
         };

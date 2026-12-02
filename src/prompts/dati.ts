@@ -25,7 +25,7 @@ export function registerDatiPrompts(server: McpServer): void {
       text(`Diagnostica il calo di traffico organico${s ? ` della proprietà ${s}` : ''}.
 
 1. Con gsc_compare_periods (ultimi ${g ?? '28'} giorni contro il periodo precedente, poi contro lo stesso periodo dell'anno prima) trova le pagine e le query che perdono più clic.
-2. Per le 5 pagine che perdono di più, scomponi il calo con gsc_performance: meno impressioni (domanda o visibilità), CTR più basso (snippet o risultati concorrenti) o posizione peggiore (ranking).
+2. Per le 5 pagine che perdono di più, scomponi il calo con gsc_performance: meno impressioni (domanda o visibilità), CTR più basso (snippet o risultati concorrenti) o posizione peggiore (ranking). Con gsc_compare_periods e la dimensione brandedClassification controlla anche se cala il traffico di brand (notorietà) o quello non brand (SEO); se la proprietà non è idonea non ci sono righe, e si va avanti senza.
 3. Per le stesse pagine controlla gsc_inspect_url (indicizzazione, canonical scelto da Google) e, se disponibile, crux_query (Core Web Vitals reali).
 4. Distingui le cause probabili: stagionalità (presente anche l'anno prima), problema tecnico, perdita di posizioni, cambio dei risultati di Google.
 5. Chiudi con una tabella: pagina, clic persi, causa probabile, dato che la dimostra, azione consigliata.
@@ -129,7 +129,7 @@ ${REGOLE}`),
       text(`Prepara un report SEO${s ? ` per la proprietà ${s}` : ''} relativo a ${mese ?? 'gli ultimi 28 giorni'}, da inviare a un cliente che non conosce la SEO.
 
 1. Con gsc_compare_periods confronta il periodo con quello precedente e con lo stesso periodo dell'anno prima: clic, impressioni, CTR, posizione media.
-2. Con gsc_performance trova le 5 query e le 5 pagine che crescono e quelle che calano di più.
+2. Con gsc_performance trova le 5 query e le 5 pagine che crescono e quelle che calano di più. Se la proprietà è idonea, dividi i clic tra ricerche con il brand e senza (dimensione brandedClassification): per il cliente è il modo più chiaro di vedere il lavoro SEO.
 3. Se Analytics è configurato, con ga_compare_periods e ga_organic_landing_pages aggiungi sessioni organiche, eventi chiave e ricavi.
 4. Scrivi il report così: tre righe di sintesi in apertura; un paragrafo "Cosa è andato bene"; un paragrafo "Cosa tenere d'occhio"; una tabella con i numeri principali e la variazione; tre azioni per il mese successivo con il beneficio atteso.
 5. Usa frasi brevi, niente gergo (se serve un termine tecnico spiegalo in parentesi) e numeri arrotondati.
@@ -246,7 +246,7 @@ ${REGOLE}`),
 4. Se Cloudflare è configurato, con cf_ai_crawlers metti accanto i crawler degli stessi assistenti (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot…): pagine molto lette dai crawler ma senza visite, o assistenti che passano ma non portano traffico.
 5. Chiudi con una tabella per assistente (sessioni, variazione, coinvolgimento, conversioni, pagine principali) e 3 azioni per aumentare le citazioni, partendo dalle pagine che funzionano già.
 
-Ricorda all'utente che il dato è una sottostima: le app degli assistenti spesso non passano il referrer e i clic dalle AI Overviews di Google risultano come ricerca organica.
+Ricorda all'utente che il dato è una sottostima: le app degli assistenti spesso non passano il referrer e i clic dalle AI Overviews e da AI Mode di Google risultano come ricerca organica. Quei clic, con il CTR, Google li mostra solo nel report Generative AI dell'interfaccia di Search Console (Prestazioni → Risultati di ricerca → AI generativa), non nell'API: suggerisci all'utente di guardarli lì.
 
 ${NON_CONFIGURATA}
 

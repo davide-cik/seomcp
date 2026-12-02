@@ -2,7 +2,7 @@ import { searchconsole, type searchconsole_v1 } from '@googleapis/searchconsole'
 import { isIsoDate } from './dates.js';
 import { SeoMcpError } from './errors.js';
 import { googleError } from './google-errors.js';
-import type { GscQueryParams, GscSite, GscSitemap, PerformanceRow, UrlInspection } from './types.js';
+import type { GscQueryMetadata, GscQueryParams, GscSite, GscSitemap, PerformanceRow, UrlInspection } from './types.js';
 
 /** Scope minimo: sola lettura. Il server non può modificare nulla in Search Console. */
 export const GSC_SCOPES = ['https://www.googleapis.com/auth/webmasters.readonly'];
@@ -22,8 +22,8 @@ export type GscAuth = searchconsole_v1.Options['auth'];
 export class GscClient {
   private readonly api: searchconsole_v1.Searchconsole;
 
-  constructor(auth: GscAuth) {
-    this.api = searchconsole({ version: 'v1', auth });
+  constructor(auth: GscAuth, api?: searchconsole_v1.Searchconsole) {
+    this.api = api ?? searchconsole({ version: 'v1', auth });
   }
 
   async listSites(): Promise<GscSite[]> {
@@ -35,33 +35,51 @@ export class GscClient {
   }
 
   async query(params: GscQueryParams): Promise<PerformanceRow[]> {
+    return (await this.queryWithMetadata(params)).rows;
+  }
+
+  /** Come query(), più i metadati sui dati ancora parziali (con dataState "all" o "hourly_all"). */
+  async queryWithMetadata(params: GscQueryParams): Promise<{ rows: PerformanceRow[]; metadata: GscQueryMetadata }> {
     if (!isIsoDate(params.startDate) || !isIsoDate(params.endDate)) {
       throw new SeoMcpError('INVALID_INPUT', 'Le date devono essere nel formato YYYY-MM-DD.');
     }
+    validateQuery(params);
     const dimensions = params.dimensions ?? [];
+    // Senza dataState esplicito, il raggruppamento per ora richiede i dati orari.
+    const dataState = params.dataState ?? (dimensions.includes('hour') ? 'hourly_all' : undefined);
+    const group = params.filters?.length || params.filterLists?.length
+      ? [{ groupType: 'and', filters: params.filters?.length ? params.filters : undefined, filterLists: params.filterLists?.length ? params.filterLists : undefined }]
+      : undefined;
+    // filterLists, brandedClassification e webMultimodal non sono ancora nei tipi della libreria
+    // (@googleapis/searchconsole 11.0.1), ma l'API li accetta: il corpo passa così com'è.
+    const requestBody = {
+      startDate: params.startDate,
+      endDate: params.endDate,
+      dimensions,
+      type: params.searchType ?? 'web',
+      dataState,
+      rowLimit: Math.min(params.rowLimit ?? 1000, GSC_MAX_ROWS),
+      startRow: params.startRow ?? 0,
+      dimensionFilterGroups: group,
+    } as searchconsole_v1.Schema$SearchAnalyticsQueryRequest;
     const res = await this.call(
-      () =>
-        this.api.searchanalytics.query({
-          siteUrl: params.siteUrl,
-          requestBody: {
-            startDate: params.startDate,
-            endDate: params.endDate,
-            dimensions,
-            type: params.searchType ?? 'web',
-            rowLimit: Math.min(params.rowLimit ?? 1000, GSC_MAX_ROWS),
-            startRow: params.startRow ?? 0,
-            dimensionFilterGroups: params.filters?.length ? [{ groupType: 'and', filters: params.filters }] : undefined,
-          },
-        }),
+      () => this.api.searchanalytics.query({ siteUrl: params.siteUrl, requestBody }),
       params.siteUrl,
     );
-    return (res.data.rows ?? []).map((row) => ({
-      keys: Object.fromEntries(dimensions.map((d, i) => [d, row.keys?.[i] ?? ''])),
-      clicks: row.clicks ?? 0,
-      impressions: row.impressions ?? 0,
-      ctr: row.ctr ?? 0,
-      position: row.position ?? 0,
-    }));
+    const meta = (res.data as { metadata?: { first_incomplete_date?: string; first_incomplete_hour?: string } }).metadata;
+    return {
+      rows: (res.data.rows ?? []).map((row) => ({
+        keys: Object.fromEntries(dimensions.map((d, i) => [d, row.keys?.[i] ?? ''])),
+        clicks: row.clicks ?? 0,
+        impressions: row.impressions ?? 0,
+        ctr: row.ctr ?? 0,
+        position: row.position ?? 0,
+      })),
+      metadata: {
+        ...(meta?.first_incomplete_date ? { firstIncompleteDate: meta.first_incomplete_date } : {}),
+        ...(meta?.first_incomplete_hour ? { firstIncompleteHour: meta.first_incomplete_hour } : {}),
+      },
+    };
   }
 
   async inspectUrl(siteUrl: string, inspectionUrl: string, languageCode = 'it-IT'): Promise<UrlInspection> {
@@ -126,4 +144,28 @@ function toSeoMcpError(err: unknown, siteUrl?: string): SeoMcpError {
     permissionHint:
       "Aggiungi l'email del service account (o del tuo account) come utente della proprietà in Search Console → Impostazioni → Utenti e autorizzazioni. Controlla anche il formato: \"sc-domain:esempio.it\" per le proprietà di dominio, \"https://www.esempio.it/\" per quelle con prefisso URL.",
   });
+}
+
+/** Vincoli dell'API che conviene spiegare prima di chiamarla, invece di restituire un errore generico. */
+export function validateQuery(params: GscQueryParams): void {
+  const branded = params.filters?.filter((f) => f.dimension === 'brandedClassification') ?? [];
+  for (const f of branded) {
+    if (f.operator !== 'equals' || !['BRANDED', 'NON_BRANDED'].includes(f.expression)) {
+      throw new SeoMcpError('INVALID_INPUT', 'Il filtro brandedClassification accetta solo operator "equals" con expression "BRANDED" o "NON_BRANDED".');
+    }
+  }
+  const usesBranded = branded.length > 0 || (params.dimensions ?? []).includes('brandedClassification');
+  if (usesBranded && params.filters?.some((f) => f.dimension === 'query')) {
+    throw new SeoMcpError(
+      'INVALID_INPUT',
+      'Search Console non permette di usare brandedClassification insieme a un filtro sulle query.',
+      'Togli il filtro sulle query, oppure raggruppa per query senza brandedClassification e separa il brand con un filtro includingRegex sul nome.',
+    );
+  }
+  for (const list of params.filterLists ?? []) {
+    if (!list.expressions.length) throw new SeoMcpError('INVALID_INPUT', `filterLists per ${list.dimension} non ha valori.`);
+    if (params.filters?.some((f) => f.dimension === list.dimension)) {
+      throw new SeoMcpError('INVALID_INPUT', `Non si può filtrare ${list.dimension} sia con filters sia con un elenco di valori nella stessa richiesta.`);
+    }
+  }
 }

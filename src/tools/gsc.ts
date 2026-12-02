@@ -5,7 +5,7 @@ import { comparePeriods, strikingDistance } from '../core/analysis.js';
 import { addDays, previousPeriod } from '../core/dates.js';
 import { SeoMcpError } from '../core/errors.js';
 import { GSC_MAX_ROWS } from '../core/gsc.js';
-import type { GscFilter } from '../core/types.js';
+import type { GscFilter, GscFilterList } from '../core/types.js';
 import { dateRangeShape, isoDate, resolveRange, resolveSite, run, type ToolContext } from './shared.js';
 
 const siteUrl = z
@@ -13,20 +13,48 @@ const siteUrl = z
   .optional()
   .describe('Proprietà Search Console, es. "sc-domain:esempio.it" o "https://www.esempio.it/". Se omessa usa quella predefinita.');
 
-const dimension = z.enum(['query', 'page', 'country', 'device', 'date', 'searchAppearance']);
+const dimension = z.enum(['query', 'page', 'country', 'device', 'date', 'hour', 'searchAppearance', 'brandedClassification']);
 
 const filters = z
   .array(
     z.object({
-      dimension: z.enum(['query', 'page', 'country', 'device', 'searchAppearance']),
+      dimension: z.enum(['query', 'page', 'country', 'device', 'searchAppearance', 'brandedClassification']),
       operator: z.enum(['equals', 'notEquals', 'contains', 'notContains', 'includingRegex', 'excludingRegex']),
       expression: z.string().min(1),
     }),
   )
   .optional()
-  .describe('Filtri in AND. Paesi in ISO 3166-1 alpha-3 minuscolo (es. "ita"), device: DESKTOP/MOBILE/TABLET.');
+  .describe('Filtri in AND. Paesi in ISO 3166-1 alpha-3 minuscolo (es. "ita"), device: DESKTOP/MOBILE/TABLET. brandedClassification: solo "equals" con BRANDED o NON_BRANDED, non insieme a un filtro sulle query.');
 
-const searchType = z.enum(['web', 'image', 'video', 'news', 'discover', 'googleNews']).default('web');
+const searchType = z
+  .enum(['web', 'webMultimodal', 'image', 'video', 'news', 'discover', 'googleNews'])
+  .default('web')
+  .describe('web: ricerca testuale; webMultimodal: Google Lens, Cerchia e cerca e immagini caricate in Search; poi immagini, video, news, Discover, Google News.');
+
+/** Più paesi o dispositivi in una sola richiesta (filterLists dell'API). */
+const multiShape = {
+  countries: z.array(z.string().regex(/^[a-z]{3}$/, 'Codice paese ISO 3166-1 alpha-3 minuscolo, es. "ita"')).max(50).optional()
+    .describe('Più paesi insieme, es. ["ita","che","deu"]: le righe di uno qualsiasi di questi. Non insieme a un filtro su country.'),
+  devices: z.array(z.enum(['DESKTOP', 'MOBILE', 'TABLET'])).max(3).optional()
+    .describe('Più dispositivi insieme, es. ["MOBILE","TABLET"]. Non insieme a un filtro su device.'),
+  dataState: z.enum(['final', 'all', 'hourly_all']).optional()
+    .describe('final (default): solo dati consolidati; all: anche gli ultimi giorni ancora parziali; hourly_all: dati orari, usato da solo raggruppando per "hour".'),
+};
+
+function filterListsOf(args: { countries?: string[]; devices?: string[] }): GscFilterList[] | undefined {
+  const lists: GscFilterList[] = [];
+  if (args.countries?.length) lists.push({ dimension: 'country', expressions: args.countries });
+  if (args.devices?.length) lists.push({ dimension: 'device', expressions: args.devices });
+  return lists.length ? lists : undefined;
+}
+
+/** Raggruppando per ora, senza date esplicite: gli ultimi giorni fino a oggi (i dati orari sono solo recenti). */
+function rangeFor(args: { startDate?: string; endDate?: string; days: number; dimensions?: string[] }) {
+  if (!args.startDate && !args.endDate && args.dimensions?.includes('hour')) return resolveRange({ ...args, days: Math.min(args.days, 3) }, 0);
+  return resolveRange(args);
+}
+
+const BRANDED_NOTE = 'brandedClassification ha dati dal 21 febbraio 2026 e solo per le proprietà di primo livello con abbastanza query e impressioni: se non ci sono righe, la proprietà non è idonea.';
 
 export function registerGscTools(server: McpServer, ctx: ToolContext): void {
   server.registerTool(
@@ -45,12 +73,13 @@ export function registerGscTools(server: McpServer, ctx: ToolContext): void {
     {
       title: 'Search Console: performance',
       description:
-        'Clic, impressioni, CTR (0-1) e posizione media da Google Search Console, raggruppati per le dimensioni scelte. I dati hanno circa 2-3 giorni di ritardo.',
+        'Clic, impressioni, CTR (0-1) e posizione media da Google Search Console, raggruppati per le dimensioni scelte. I dati consolidati hanno circa 2-3 giorni di ritardo (dataState "all" include anche quelli recenti, "hour" + "hourly_all" le ultime ore). Dimensione brandedClassification: ricerche con il brand (BRANDED) e senza (NON_BRANDED) secondo la classificazione di Google. searchType webMultimodal: Google Lens e Cerchia e cerca. countries/devices: più paesi o dispositivi in una richiesta. I clic dalle AI Overviews e da AI Mode non sono separabili: Google li mostra solo nel report Generative AI dell\'interfaccia, non nell\'API.',
       inputSchema: {
         siteUrl,
         ...dateRangeShape,
         dimensions: z.array(dimension).default(['query']),
         filters,
+        ...multiShape,
         searchType,
         rowLimit: z.number().int().min(1).max(GSC_MAX_ROWS).default(100),
       },
@@ -59,16 +88,28 @@ export function registerGscTools(server: McpServer, ctx: ToolContext): void {
     (args) =>
       run(async () => {
         const site = resolveSite(args.siteUrl, ctx.defaults.gscSite, 'gsc');
-        const range = resolveRange(args);
-        const rows = await ctx.gsc().query({
+        const range = rangeFor(args);
+        const { rows, metadata } = await ctx.gsc().queryWithMetadata({
           siteUrl: site,
           ...range,
           dimensions: args.dimensions,
           filters: args.filters as GscFilter[] | undefined,
+          filterLists: filterListsOf(args),
+          dataState: args.dataState,
           searchType: args.searchType,
           rowLimit: args.rowLimit,
         });
-        return { siteUrl: site, ...range, dimensions: args.dimensions, rowCount: rows.length, rows };
+        const usesBranded = args.dimensions.includes('brandedClassification') || args.filters?.some((f) => f.dimension === 'brandedClassification');
+        return {
+          siteUrl: site,
+          ...range,
+          dimensions: args.dimensions,
+          searchType: args.searchType,
+          rowCount: rows.length,
+          rows,
+          ...(Object.keys(metadata).length ? { incompleteData: metadata } : {}),
+          ...(usesBranded ? { note: BRANDED_NOTE } : {}),
+        };
       }),
   );
 
@@ -77,15 +118,17 @@ export function registerGscTools(server: McpServer, ctx: ToolContext): void {
     {
       title: 'Search Console: confronto tra periodi',
       description:
-        'Confronta due periodi e restituisce le righe con i cali e le crescite di clic più forti, più i totali. Di default confronta con il periodo precedente di pari durata; con compareTo="yearAgo" confronta con 52 settimane prima (stessi giorni della settimana).',
+        'Confronta due periodi e restituisce le righe con i cali e le crescite di clic più forti, più i totali. Con dimensions ["brandedClassification"] confronta il traffico di brand e non brand. Di default confronta con il periodo precedente di pari durata; con compareTo="yearAgo" confronta con 52 settimane prima (stessi giorni della settimana).',
       inputSchema: {
         siteUrl,
         ...dateRangeShape,
         compareTo: z.enum(['previous', 'yearAgo', 'custom']).default('previous'),
         compareStartDate: isoDate.optional().describe('Solo con compareTo="custom".'),
         compareEndDate: isoDate.optional().describe('Solo con compareTo="custom".'),
-        dimensions: z.array(dimension).default(['query']),
+        dimensions: z.array(dimension.exclude(['hour'])).default(['query']),
         filters,
+        countries: multiShape.countries,
+        devices: multiShape.devices,
         searchType,
         limit: z.number().int().min(1).max(500).default(25).describe('Righe restituite per i cali e per le crescite.'),
       },
@@ -107,7 +150,7 @@ export function registerGscTools(server: McpServer, ctx: ToolContext): void {
           previous = previousPeriod(current.startDate, current.endDate);
         }
 
-        const base = { siteUrl: site, filters: args.filters as GscFilter[] | undefined, searchType: args.searchType };
+        const base = { siteUrl: site, filters: args.filters as GscFilter[] | undefined, filterLists: filterListsOf(args), searchType: args.searchType };
         const gsc = ctx.gsc();
         const [curRows, prevRows, curTot, prevTot] = await Promise.all([
           gsc.query({ ...base, ...current, dimensions: args.dimensions, rowLimit: GSC_MAX_ROWS }),

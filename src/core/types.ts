@@ -1,13 +1,31 @@
 /** Tipi condivisi, indipendenti dalla fonte dati. */
 
-export type GscDimension = 'query' | 'page' | 'country' | 'device' | 'date' | 'searchAppearance';
+export type GscDimension = 'query' | 'page' | 'country' | 'device' | 'date' | 'searchAppearance' | 'brandedClassification' | 'hour';
 
-export type GscSearchType = 'web' | 'image' | 'video' | 'news' | 'discover' | 'googleNews';
+/** webMultimodal: Google Lens, Cerchia e cerca su Android e immagini caricate in Google Search. */
+export type GscSearchType = 'web' | 'webMultimodal' | 'image' | 'video' | 'news' | 'discover' | 'googleNews';
 
 export interface GscFilter {
-  dimension: 'query' | 'page' | 'country' | 'device' | 'searchAppearance';
+  /** brandedClassification accetta solo `equals` con BRANDED o NON_BRANDED. */
+  dimension: 'query' | 'page' | 'country' | 'device' | 'searchAppearance' | 'brandedClassification';
   operator: 'equals' | 'notEquals' | 'contains' | 'notContains' | 'includingRegex' | 'excludingRegex';
   expression: string;
+}
+
+/** Più valori esatti per la stessa dimensione in un filtro solo (es. più paesi). */
+export interface GscFilterList {
+  dimension: 'country' | 'device';
+  expressions: string[];
+}
+
+/** final: solo dati consolidati (default); all: anche i dati recenti; hourly_all: dati orari, anche parziali. */
+export type GscDataState = 'final' | 'all' | 'hourly_all';
+
+export interface GscQueryMetadata {
+  /** Dal giorno indicato (fuso America/Los_Angeles) i dati sono ancora parziali. */
+  firstIncompleteDate?: string;
+  /** Dall'ora indicata i dati sono ancora parziali. */
+  firstIncompleteHour?: string;
 }
 
 export interface GscQueryParams {
@@ -16,6 +34,8 @@ export interface GscQueryParams {
   endDate: string;
   dimensions?: GscDimension[];
   filters?: GscFilter[];
+  filterLists?: GscFilterList[];
+  dataState?: GscDataState;
   searchType?: GscSearchType;
   /** Max 25.000 per richiesta (limite dell'API). */
   rowLimit?: number;

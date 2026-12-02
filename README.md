@@ -33,7 +33,7 @@ Affidare le credenziali di Search Console a uno strumento è una decisione seria
 | `seomcp_status` | Verifica cosa è configurato e spiega cosa manca |
 | `seomcp_guida` | Cosa posso chiedere: i prompt divisi per obiettivo, con cosa serve e la domanda equivalente |
 | `gsc_list_sites` | Proprietà Search Console accessibili |
-| `gsc_performance` | Clic, impressioni, CTR e posizione per query, pagina, paese, dispositivo, data, con filtri |
+| `gsc_performance` | Clic, impressioni, CTR e posizione per query, pagina, paese, dispositivo, data o ora, con filtri; brand e non brand (classificazione di Google), Google Lens e Cerchia e cerca, più paesi o dispositivi insieme |
 | `gsc_compare_periods` | Confronto con il periodo precedente o con l'anno prima: cali e crescite |
 | `gsc_striking_distance` | Query "a distanza di tiro" (posizione 4-20) ordinate per potenziale |
 | `gsc_question_queries` | AEO: le domande vere degli utenti (come, cosa, perché, quanto, quale…) con tipo, pagina, impressioni, CTR e posizione |

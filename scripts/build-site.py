@@ -551,7 +551,7 @@ SCHEMA_PAGE = f"""      <nav class="crumbs" aria-label="Percorso"><a href="/">se
 
 TOOL_GROUPS = [
     ("search-console", "Google Search Console", "credenziali Google (service account o OAuth).", None, [
-        ("gsc_performance", "Clic, impressioni, CTR e posizione media, raggruppati per query, pagina, paese, dispositivo, data o aspetto nei risultati. Con filtri e fino a 25.000 righe."),
+        ("gsc_performance", "Clic, impressioni, CTR e posizione media, raggruppati per query, pagina, paese, dispositivo, data, ora o aspetto nei risultati. Ricerche con il brand e senza secondo la classificazione di Google, traffico da Google Lens e Cerchia e cerca, più paesi o dispositivi in una sola richiesta, dati delle ultime ore. Fino a 25.000 righe."),
         ("gsc_compare_periods", "Confronto con il periodo precedente o con lo stesso periodo dell'anno prima: i cali e le crescite di clic più forti, con i totali."),
         ("gsc_striking_distance", "Query per cui il sito è già visibile ma non in cima (posizione 4-20), ordinate per impressioni: le ottimizzazioni più rapide."),
         ("gsc_question_queries", "Le domande vere degli utenti: query a domanda (come, cosa, perché, quanto, quale, differenza…) con tipo, pagina, impressioni, clic, CTR e posizione, raggruppate per tipo e per pagina. Il punto di partenza dell'AEO."),
@@ -805,6 +805,10 @@ def tools_page() -> str:
 # Novità per la pagina /novita/, dalla più recente. Ogni voce: (data, titolo, testo, link, nomi di tool o prompt).
 # Se uno dei nomi è in IN_ARRIVO la voce mostra il badge "in arrivo". Va aggiornata a ogni funzionalità nuova.
 NOVITA = [
+    ("2026-12-02", "Brand e non brand, Google Lens e dati orari da Search Console",
+     "Le novità dell'API di Search Console: le ricerche con il nome del brand separate dalle altre secondo la classificazione di Google, il traffico da Google Lens e Cerchia e cerca, più paesi o dispositivi in una sola richiesta e i dati delle ultime ore. "
+     "I clic da AI Overviews e AI Mode, arrivati il 1° dicembre nel report Generative AI di Search Console, non sono ancora nell'API: seomcp lo dice e indica dove guardarli.",
+     [("/tool/#gsc_performance", "gsc_performance")], ["gsc_performance"]),
     ("2026-10-12", "AEO: farsi scegliere come risposta",
      "Le domande che gli utenti fanno davvero su Google, prese da Search Console e divise per tipo. Per ogni domanda, se la pagina risponde: in quale sezione, con quale prima frase, con quale lunghezza e nella forma giusta (passaggi, tabella, numero, sì o no). "
      "La leggibilità Gulpease, pensata per l'italiano, per ogni sezione. E il prompt «Ottimizza le risposte», che scrive i blocchi risposta pronti da incollare.",

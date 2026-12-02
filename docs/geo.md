@@ -61,7 +61,7 @@ Interroga l'indice pubblico di **Common Crawl**, l'archivio del web usato per ad
 
 ### Le visite dagli assistenti AI
 
-L'ultimo anello della catena è in Google Analytics: `ga_ai_referrals` conta le visite da ChatGPT, Perplexity, Gemini, Copilot, Claude e dagli altri assistenti, con le pagine di destinazione e le conversioni. È una sottostima: le app spesso non passano il referrer e i clic dalle AI Overviews di Google risultano come ricerca organica.
+L'ultimo anello della catena è in Google Analytics: `ga_ai_referrals` conta le visite da ChatGPT, Perplexity, Gemini, Copilot, Claude e dagli altri assistenti, con le pagine di destinazione e le conversioni. È una sottostima: le app spesso non passano il referrer e i clic dalle AI Overviews e da AI Mode di Google risultano come ricerca organica. Da dicembre 2026 Search Console mostra clic e CTR delle funzioni AI nel report Generative AI dell'interfaccia; l'API non li fornisce ancora.
 
 ## I prompt
 

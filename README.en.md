@@ -29,7 +29,7 @@
 | `seomcp_status` | Checks what is configured and explains what is missing |
 | `seomcp_guida` | What can I ask: prompts grouped by goal, with requirements and the equivalent plain question |
 | `gsc_list_sites` | Accessible Search Console properties |
-| `gsc_performance` | Clicks, impressions, CTR and position by query, page, country, device and date, with filters |
+| `gsc_performance` | Clicks, impressions, CTR and position by query, page, country, device, date or hour, with filters; branded vs non-branded (Google's classification), Google Lens and Circle to Search, several countries or devices at once |
 | `gsc_compare_periods` | Compare against the previous period or the year before: losers and gainers |
 | `gsc_striking_distance` | "Striking distance" queries (positions 4-20), sorted by potential |
 | `gsc_question_queries` | AEO: real user questions (how, what, why, how much, which…) with type, page, impressions, CTR and position |
