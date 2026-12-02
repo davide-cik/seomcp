@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.70 — 2026-12-02
+
+- 0.1.69 pubblicata su npm: versione aggiornata su sito e SEO Audit.
+
 ## 0.1.69 — 2026-12-02
 
 - **Quattro prompt** per le novità dell'API di Search Console: `brand-e-non-brand` (traffico di brand e non brand con la classificazione di Google, con il nome del brand come riserva se la proprietà non è idonea), `ricerca-visiva` (Google Lens e Cerchia e cerca accanto a Google Immagini, con il controllo delle immagini), `ultime-ore` (clic e impressioni ora per ora, con le ore ancora parziali segnalate) e `mercati-esteri` (un gruppo di paesi a confronto con l'Italia, con gli hreflang). 25 prompt in tutto.
