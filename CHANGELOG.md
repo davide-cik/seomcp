@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.75 — 2026-12-02
+
+- 0.1.74 pubblicata su npm: versione aggiornata su sito e SEO Audit.
+
 ## 0.1.74 — 2026-12-02
 
 - **`psi_analyze` con Lighthouse 13** (in PageSpeed Insights da ottobre 2025): molti audit di performance sono stati sostituiti dagli "insight", che indicano il risparmio in `metricSavings` (FCP, LCP, INP, TBT, CLS) e non più in `details.overallSavingsMs`. Le correzioni principali (risorse che bloccano il rendering, immagini, scoperta dell'LCP, latenza del documento…) mancavano dall'elenco: ora ci sono, con `metricSavings`, il flag `insight` e la versione di Lighthouse nella risposta. Gli audit classici restano supportati.
