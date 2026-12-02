@@ -151,4 +151,17 @@ export interface GaReport {
   rows: GaRow[];
   /** Righe totali disponibili (oltre il limite richiesto). */
   rowCount: number;
+  /** Avvisi di Analytics sulla completezza dei dati: presente solo se c'è qualcosa da segnalare. */
+  dataQuality?: GaDataQuality;
+}
+
+export interface GaDataQuality {
+  /** Dati troncati (dataTruncationReasons, da settembre 2026): tipo, spiegazione e date coinvolte. */
+  truncated?: Array<{ type: string; message: string; before?: string; ranges?: Array<{ startDate: string; endDate: string }> }>;
+  /** Alcune combinazioni sono finite nella riga "(other)": report ad alta cardinalità. */
+  otherRow?: boolean;
+  /** Il report è vuoto per questo motivo. */
+  emptyReason?: string;
+  /** Dati campionati. */
+  sampled?: boolean;
 }

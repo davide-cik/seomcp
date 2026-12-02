@@ -4,7 +4,7 @@ import { isIsoDate } from './dates.js';
 import { SeoMcpError } from './errors.js';
 import { googleError } from './google-errors.js';
 import type { GscAuth } from './gsc.js';
-import type { GaFilter, GaProperty, GaReport, GaReportParams, GaRow } from './types.js';
+import type { GaDataQuality, GaFilter, GaProperty, GaReport, GaReportParams, GaRow } from './types.js';
 
 /** Scope minimo: sola lettura. Il server non può modificare nulla in Google Analytics. */
 export const GA_SCOPES = ['https://www.googleapis.com/auth/analytics.readonly'];
@@ -80,7 +80,7 @@ export class GaClient {
         }),
       property,
     );
-    return { rows: parseRows(res.data), rowCount: res.data.rowCount ?? 0 };
+    return withQuality({ rows: parseRows(res.data), rowCount: res.data.rowCount ?? 0 }, res.data.metadata);
   }
 
   /** Utenti attivi negli ultimi 30 minuti. */
@@ -163,4 +163,22 @@ export function parseRows(data: RawReport): GaRow[] {
       }),
     ),
   }));
+}
+
+type ReportMetadata = analyticsdata_v1beta.Schema$ResponseMetaData | null | undefined;
+
+/** Aggiunge al report gli avvisi di Analytics sulla completezza dei dati, se ce ne sono. */
+export function withQuality(report: GaReport, meta: ReportMetadata): GaReport {
+  const q: GaDataQuality = {};
+  const truncated = (meta?.dataTruncationReasons ?? []).map((r) => ({
+    type: r.dataTruncationType ?? 'sconosciuto',
+    message: r.dataTruncationMessage ?? '',
+    ...(r.dataTruncationDate ? { before: r.dataTruncationDate } : {}),
+    ...(r.dataTruncationDateRanges?.length ? { ranges: r.dataTruncationDateRanges.map((d) => ({ startDate: d.startDate ?? '', endDate: d.endDate ?? '' })) } : {}),
+  }));
+  if (truncated.length) q.truncated = truncated;
+  if (meta?.dataLossFromOtherRow) q.otherRow = true;
+  if (meta?.emptyReason) q.emptyReason = meta.emptyReason;
+  if (meta?.samplingMetadatas?.length) q.sampled = true;
+  return Object.keys(q).length ? { ...report, dataQuality: q } : report;
 }

@@ -18,7 +18,7 @@ export function registerPageSpeedTools(server: McpServer, ctx: ToolContext): voi
     {
       title: 'PageSpeed Insights: test della pagina',
       description:
-        'Test Lighthouse di una pagina tramite PageSpeed Insights: punteggi (0-100), metriche di laboratorio, opportunità di miglioramento ordinate per risparmio e controlli SEO non superati. Include i dati reali CrUX se disponibili. Richiede 10-30 secondi.',
+        'Test Lighthouse di una pagina tramite PageSpeed Insights: punteggi (0-100), metriche di laboratorio, correzioni ordinate per risparmio (da Lighthouse 13 in gran parte \"insight\", con il risparmio per metrica in metricSavings) e controlli SEO non superati. Include i dati reali CrUX se disponibili. Richiede 10-30 secondi.',
       inputSchema: {
         url: z.string().url().describe('URL completo della pagina da testare.'),
         strategy: z.enum(['mobile', 'desktop']).default('mobile'),

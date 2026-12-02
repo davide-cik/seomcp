@@ -142,3 +142,23 @@ describe('compareGaPeriods', () => {
     expect(out[1]?.changePct.keyEvents).toBeNull();
   });
 });
+
+describe('avvisi sulla completezza dei dati (dataTruncationReasons, settembre 2026)', () => {
+  it('riporta troncamento, riga (other), report vuoto e campionamento solo se presenti', async () => {
+    const { withQuality } = await import('../src/core/ga.js');
+    const base = { rows: [], rowCount: 0 };
+    expect(withQuality(base, {})).toEqual(base);
+    const r = withQuality(base, {
+      dataTruncationReasons: [{ dataTruncationType: 'DATA_RETENTION', dataTruncationMessage: 'Dati oltre il periodo di conservazione', dataTruncationDate: '2025-02-01', dataTruncationDateRanges: [{ startDate: '2025-01-01', endDate: '2025-01-31' }] }],
+      dataLossFromOtherRow: true,
+      emptyReason: 'Nessun dato per i filtri indicati',
+      samplingMetadatas: [{ samplesReadCount: '10', samplingSpaceSize: '100' }],
+    });
+    expect(r.dataQuality).toEqual({
+      truncated: [{ type: 'DATA_RETENTION', message: 'Dati oltre il periodo di conservazione', before: '2025-02-01', ranges: [{ startDate: '2025-01-01', endDate: '2025-01-31' }] }],
+      otherRow: true,
+      emptyReason: 'Nessun dato per i filtri indicati',
+      sampled: true,
+    });
+  });
+});

@@ -826,6 +826,9 @@ def tools_page() -> str:
 # Novità per la pagina /novita/, dalla più recente. Ogni voce: (data, titolo, testo, link, nomi di tool o prompt).
 # Se uno dei nomi è in IN_ARRIVO la voce mostra il badge "in arrivo". Va aggiornata a ogni funzionalità nuova.
 NOVITA = [
+    ("2026-12-02", "PageSpeed aggiornato a Lighthouse 13, Analytics più trasparente",
+     "Con Lighthouse 13 Google ha sostituito molti controlli di velocità con gli «insight»: psi_analyze ora li legge, con il risparmio per metrica (FCP, LCP, INP, CLS), e le correzioni più importanti tornano nell'elenco. Dai report di Analytics arrivano anche gli avvisi quando i dati sono troncati, campionati o raggruppati in «(other)».",
+     [("/core-web-vitals/", "Core Web Vitals"), ("/google-analytics/", "Google Analytics 4")], []),
     ("2026-12-02", "Un URL nell'indice di Bing, e Search Console oltre 25.000 righe",
      "bing_url_info dice se Bing conosce una pagina, quando l'ha scoperta e scansionata e con quale risposta: l'ispezione URL di Search Console, per Bing. In gsc_performance l'opzione fetchAll legge tutte le righe oltre il limite di 25.000 per richiesta.",
      [("/tool/#bing_url_info", "bing_url_info")], []),

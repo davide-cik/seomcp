@@ -40,7 +40,13 @@ export interface PsiResult {
   /** Metriche di laboratorio (Lighthouse). */
   lab: Record<string, { value: string; numeric?: number }>;
   /** Opportunità di miglioramento, ordinate per risparmio stimato. */
-  opportunities: { id: string; title: string; savingsMs: number; displayValue?: string }[];
+  /**
+   * Correzioni ordinate per risparmio. Da Lighthouse 13 molte sono "insight" (id che finisce con -insight):
+   * il risparmio è in metricSavings (ms per FCP, LCP, INP, TBT; CLS senza unità), non più in overallSavingsMs.
+   */
+  opportunities: { id: string; title: string; savingsMs: number; metricSavings?: Record<string, number>; displayValue?: string; insight: boolean }[];
+  /** Versione di Lighthouse usata da PageSpeed (es. 13.0.0). */
+  lighthouseVersion?: string;
   /** Controlli SEO di Lighthouse non superati. */
   seoIssues: { id: string; title: string }[];
   /** Dati reali CrUX inclusi da PageSpeed, se disponibili. */
@@ -109,19 +115,14 @@ export class PageSpeedClient {
       if (a?.displayValue) lab[id] = { value: a.displayValue, numeric: a.numericValue ?? undefined };
     }
 
-    const opportunities = Object.entries(audits)
-      .map(([id, a]) => ({ id, a, savings: Number((a.details as { overallSavingsMs?: number } | undefined)?.overallSavingsMs ?? 0) }))
-      .filter(({ a, savings }) => savings > 0 && (a.score ?? 1) < 1)
-      .sort((x, y) => y.savings - x.savings)
-      .slice(0, 8)
-      .map(({ id, a, savings }) => ({ id, title: a.title ?? id, savingsMs: Math.round(savings), displayValue: a.displayValue ?? undefined }));
+    const opportunities = selectOpportunities(audits as Record<string, LighthouseAudit>);
 
     const seoIssues = (cats.seo?.auditRefs ?? [])
       .map((r) => r.id ?? '')
       .filter((id) => audits[id] && audits[id].score === 0)
       .map((id) => ({ id, title: audits[id]?.title ?? id }));
 
-    return { url, strategy, scores, lab, opportunities, seoIssues, fieldData: fieldData(res.data) };
+    return { url, strategy, scores, lab, opportunities, seoIssues, fieldData: fieldData(res.data), ...(lr.lighthouseVersion ? { lighthouseVersion: lr.lighthouseVersion } : {}) };
   }
 
   /** Dati reali degli ultimi 28 giorni per un URL o un'origine. */
@@ -270,4 +271,44 @@ function period(p?: chromeuxreport_v1.Schema$CollectionPeriod): CruxRecord['peri
 
 function round(n: number): number {
   return Math.round(n * 1000) / 1000;
+}
+
+interface LighthouseAudit {
+  title?: string | null;
+  score?: number | null;
+  displayValue?: string | null;
+  details?: unknown;
+  metricSavings?: Record<string, number | null | undefined> | null;
+}
+
+/**
+ * Le correzioni da proporre, compatibili con Lighthouse 12 e 13:
+ * - audit classici con details.overallSavingsMs > 0;
+ * - insight (Lighthouse 13) non superati (score 0) con il risparmio in metricSavings;
+ * - insight non superati anche senza un risparmio in millisecondi (byte, CLS).
+ * Il risparmio di riferimento è il più alto tra overallSavingsMs e i millisecondi di FCP, LCP, INP e TBT.
+ */
+export function selectOpportunities(audits: Record<string, LighthouseAudit>, limit = 10): PsiResult['opportunities'] {
+  const out: Array<PsiResult['opportunities'][number] & { rank: number }> = [];
+  for (const [id, a] of Object.entries(audits)) {
+    if (a.score == null || a.score >= 1) continue;
+    const overall = Number((a.details as { overallSavingsMs?: number } | undefined)?.overallSavingsMs ?? 0);
+    const metrics = Object.fromEntries(Object.entries(a.metricSavings ?? {}).filter(([, v]) => typeof v === 'number' && v > 0)) as Record<string, number>;
+    const ms = Math.max(overall, metrics.FCP ?? 0, metrics.LCP ?? 0, metrics.INP ?? 0, metrics.TBT ?? 0);
+    const insight = id.endsWith('-insight');
+    // Un insight non superato è sempre da proporre, anche se il risparmio è solo in byte o sul CLS.
+    const relevant = ms > 0 || (insight && a.score === 0);
+    if (!relevant) continue;
+    out.push({
+      id,
+      title: a.title ?? id,
+      savingsMs: Math.round(ms),
+      ...(Object.keys(metrics).length ? { metricSavings: Object.fromEntries(Object.entries(metrics).map(([k, v]) => [k, k === 'CLS' ? Math.round(v * 1000) / 1000 : Math.round(v)])) } : {}),
+      ...(a.displayValue ? { displayValue: a.displayValue } : {}),
+      insight,
+      // A parità di millisecondi, prima chi riduce il CLS.
+      rank: ms + (metrics.CLS ?? 0) * 1000,
+    });
+  }
+  return out.sort((x, y) => y.rank - x.rank).slice(0, limit).map(({ rank: _rank, ...o }) => o);
 }

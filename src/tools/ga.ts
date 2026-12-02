@@ -50,7 +50,7 @@ export function registerGaTools(server: McpServer, ctx: ToolContext): void {
     'ga_report',
     {
       title: 'Analytics: report',
-      description: `Report libero su Google Analytics 4 con dimensioni, metriche e filtri a scelta. I dati hanno circa un giorno di ritardo. ${COMMON_NAMES}`,
+      description: `Report libero su Google Analytics 4 con dimensioni, metriche e filtri a scelta. I dati hanno circa un giorno di ritardo. Se Analytics ha troncato o campionato i dati, o raggruppato righe in "(other)", la risposta lo dice in dataQuality. ${COMMON_NAMES}`,
       inputSchema: {
         property,
         ...dateRangeShape,
@@ -164,6 +164,7 @@ export function registerGaTools(server: McpServer, ctx: ToolContext): void {
           losers: rows.filter((r) => (r.delta[first] ?? 0) < 0).slice(0, args.limit),
           gainers: rows.filter((r) => (r.delta[first] ?? 0) > 0).reverse().slice(0, args.limit),
           comparedRows: rows.length,
+          ...(cur.dataQuality || prev.dataQuality ? { dataQuality: { current: cur.dataQuality, previous: prev.dataQuality } } : {}),
         };
       }),
   );
@@ -217,6 +218,7 @@ export function registerGaTools(server: McpServer, ctx: ToolContext): void {
           aiSessions,
           aiSharePercent: totalSessions ? Math.round((aiSessions / totalSessions) * 10_000) / 100 : 0,
           assistants,
+          ...(cur.dataQuality ? { dataQuality: cur.dataQuality } : {}),
           topLandingPages: [...pages.entries()]
             .sort((x, y) => y[1].sessions - x[1].sessions)
             .slice(0, 20)

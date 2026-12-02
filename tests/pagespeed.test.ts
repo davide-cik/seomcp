@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SeoMcpError } from '../src/core/errors.js';
-import { PageSpeedClient, rate } from '../src/core/pagespeed.js';
+import { PageSpeedClient, rate, selectOpportunities } from '../src/core/pagespeed.js';
 
 const cruxResponse = {
   record: {
@@ -120,3 +120,21 @@ describe('PageSpeedClient.analyze (PSI)', () => {
     await expect(c.analyze('file:///etc/passwd')).rejects.toThrow(/http/);
   });
 });
+
+describe('opportunità con Lighthouse 13 (insight)', () => {
+  it('legge il risparmio da metricSavings, tiene gli audit classici e scarta superati e informativi', () => {
+    const out = selectOpportunities({
+      'render-blocking-insight': { title: 'Richieste che bloccano il rendering', score: 0, metricSavings: { FCP: 450, LCP: 450 }, displayValue: 'Risparmio stimato di 450 ms' },
+      'image-delivery-insight': { title: 'Migliora la pubblicazione delle immagini', score: 0, metricSavings: { FCP: 0, LCP: 0 }, displayValue: 'Risparmio stimato di 320 KiB' },
+      'cls-culprits-insight': { title: 'Cause del layout shift', score: 0, metricSavings: { CLS: 0.12 } },
+      'lcp-discovery-insight': { title: 'Scoperta della richiesta LCP', score: 1, metricSavings: { LCP: 0 } },
+      'dom-size-insight': { title: 'Dimensioni del DOM', score: null },
+      'unused-javascript': { title: 'Riduci il JavaScript inutilizzato', score: 0.5, details: { overallSavingsMs: 300 } },
+    });
+    expect(out.map((o) => o.id)).toEqual(['render-blocking-insight', 'unused-javascript', 'cls-culprits-insight', 'image-delivery-insight']);
+    expect(out[0]).toMatchObject({ savingsMs: 450, metricSavings: { FCP: 450, LCP: 450 }, insight: true });
+    expect(out[2]).toMatchObject({ savingsMs: 0, metricSavings: { CLS: 0.12 } });
+    expect(out[3]).toMatchObject({ savingsMs: 0, displayValue: 'Risparmio stimato di 320 KiB' });
+  });
+});
+
