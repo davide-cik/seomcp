@@ -252,4 +252,103 @@ ${NON_CONFIGURATA}
 
 ${REGOLE}`),
   );
+
+  server.registerPrompt(
+    'brand-e-non-brand',
+    {
+      title: 'Quanto dipendo dal brand?',
+      description: 'Divide clic e impressioni tra ricerche con il nome del brand e senza, con la classificazione di Google: quanto pesa ciascuna parte, come cambia nel tempo e dove far crescere il traffico non brand.',
+      argsSchema: {
+        sito,
+        giorni: z.string().optional().describe('Periodo in giorni, default 90'),
+        brand: z.string().optional().describe('Il nome del brand e le varianti, separati da virgola: servono solo se la proprietà non è idonea alla classificazione di Google'),
+      },
+    },
+    ({ sito: s, giorni: g, brand }) =>
+      text(`Analizza quanto il traffico da Google${s ? ` della proprietà ${s}` : ''} dipende dal brand.
+
+1. Con gsc_performance (ultimi ${g ?? '90'} giorni, dimensions ["brandedClassification"]) prendi clic, impressioni, CTR e posizione delle ricerche BRANDED e NON_BRANDED, e calcola le quote.
+2. Con gsc_compare_periods (dimensions ["brandedClassification"], compareTo "yearAgo") confronta con lo stesso periodo dell'anno prima: cresce la notorietà (brand) o il lavoro SEO (non brand)?
+3. Con gsc_performance, filtro brandedClassification "equals" NON_BRANDED e dimensions ["query","page"], trova le query non brand e le pagine che le portano: quali pagine attirano chi non conosce ancora il marchio.
+4. Tra le query non brand in posizione 4-20 con molte impressioni indica le 5 opportunità più grandi e cosa migliorare in ciascuna pagina.
+5. Chiudi con una tabella (brand e non brand: clic, quota, variazione sull'anno) e tre azioni per far crescere il non brand.
+
+Se gsc_performance non restituisce righe con brandedClassification, la proprietà non è idonea (Google la calcola solo per le proprietà con abbastanza ricerche, dal 21 febbraio 2026): ${brand ? `separa il brand con un filtro includingRegex sulle query con i nomi ${brand}` : "chiedi all'utente il nome del brand e le sue varianti e separa con un filtro includingRegex sulle query"}, e dillo nel report.
+
+${NON_CONFIGURATA}
+
+${REGOLE}`),
+  );
+
+  server.registerPrompt(
+    'ricerca-visiva',
+    {
+      title: 'Mi trovano con Google Lens?',
+      description: 'Il traffico dalla ricerca visiva (Google Lens, Cerchia e cerca, immagini caricate) messo accanto a quello di Google Immagini, con le pagine che funzionano e cosa migliorare nelle immagini.',
+      argsSchema: { sito, giorni: z.string().optional().describe('Periodo in giorni, default 90') },
+    },
+    ({ sito: s, giorni: g }) =>
+      text(`Misura quanto${s ? ` la proprietà ${s}` : ' il sito'} viene trovato con la ricerca visiva.
+
+1. Con gsc_performance (ultimi ${g ?? '90'} giorni, searchType "webMultimodal", dimensions ["page"]) prendi le pagine che ricevono traffico da Google Lens, Cerchia e cerca e immagini caricate; poi con dimensions ["query"] le ricerche che le portano.
+2. Con gsc_performance (searchType "image", dimensions ["page"]) prendi il traffico da Google Immagini e confronta: quali pagine compaiono in una ricerca e non nell'altra, e quanto pesa la ricerca visiva sul totale (searchType "web").
+3. Per le 3 pagine con più impressioni nella ricerca visiva, e per 2 pagine importanti che non ne ricevono, usa tech_page_audit sulle immagini (testo alternativo, dimensioni, formato, caricamento) e schema_validate sui dati strutturati (Product, Recipe o ImageObject con l'immagine).
+4. Chiudi con le correzioni in ordine di impatto: immagini originali e nitide, testo alternativo descrittivo, dati strutturati con image, nome del file e testo intorno all'immagine.
+
+Se non ci sono righe con searchType "webMultimodal", il sito non riceve ancora traffico dalla ricerca visiva o i dati non sono disponibili per la proprietà: dillo e concentra l'analisi su Google Immagini.
+
+${NON_CONFIGURATA}
+
+${REGOLE}`),
+  );
+
+  server.registerPrompt(
+    'ultime-ore',
+    {
+      title: 'Com’è andata nelle ultime ore?',
+      description: 'I clic e le impressioni da Google ora per ora, confrontati con le stesse ore del giorno e della settimana prima: per controllare subito una pubblicazione, una migrazione, un calo improvviso o un picco.',
+      argsSchema: {
+        sito,
+        pagina: z.string().optional().describe('Una pagina o una sezione da seguire, es. /blog/nuovo-articolo/'),
+      },
+    },
+    ({ sito: s, pagina }) =>
+      text(`Controlla l'andamento delle ultime ore${s ? ` della proprietà ${s}` : ''}${pagina ? `, per le pagine che contengono "${pagina}"` : ''}.
+
+1. Con gsc_performance (dimensions ["hour"], dataState "hourly_all"${pagina ? `, filtro page contains "${pagina}"` : ''}) prendi clic e impressioni ora per ora degli ultimi giorni. Il campo incompleteData indica da quale ora i dati sono ancora parziali: dillo e non trattare quelle ore come un calo.
+2. Confronta le ultime ore con le stesse ore del giorno prima e dello stesso giorno della settimana precedente (gli orari sono nel fuso di Los Angeles: convertili in ora italiana).
+3. Se vedi un calo o un picco, cerca la causa: con gsc_performance (dimensions ["hour","page"] o ["hour","query"]) le pagine o le query che lo spiegano; se Analytics è configurato, ga_realtime per gli utenti in questo momento; se Cloudflare è configurato, cf_errors per errori 404 o 5xx recenti.
+4. Chiudi in poche righe: com'è andata, se c'è qualcosa di anomalo e cosa controllare adesso.
+
+${NON_CONFIGURATA}
+
+${REGOLE}`),
+  );
+
+  server.registerPrompt(
+    'mercati-esteri',
+    {
+      title: 'Come vado all’estero?',
+      description: 'Il traffico da Google in un gruppo di paesi (per esempio DACH o LATAM) a confronto con l’Italia: query, pagine, posizioni, andamento sull’anno e controllo degli hreflang.',
+      argsSchema: {
+        sito,
+        paesi: z.string().describe('Codici paese ISO a 3 lettere separati da virgola, es. che,deu,aut'),
+        giorni: z.string().optional().describe('Periodo in giorni, default 90'),
+      },
+    },
+    ({ sito: s, paesi, giorni: g }) => {
+      const list = paesi.split(',').map((p) => p.trim().toLowerCase()).filter(Boolean);
+      return text(`Analizza come va${s ? ` la proprietà ${s}` : ' il sito'} nei paesi ${list.join(', ')}.
+
+1. Con gsc_performance (ultimi ${g ?? '90'} giorni, countries ${JSON.stringify(list)}, dimensions ["country"]) prendi clic, impressioni, CTR e posizione di ciascun paese; poi gli stessi dati per l'Italia (filtro country equals "ita") come riferimento.
+2. Con gsc_performance (countries ${JSON.stringify(list)}, dimensions ["query","page"]) trova le query e le pagine che portano traffico da questi paesi: sono pagine nella lingua giusta?
+3. Con gsc_compare_periods (countries ${JSON.stringify(list)}, compareTo "yearAgo", dimensions ["country"]) misura l'andamento sull'anno.
+4. Per le 3 pagine con più impressioni all'estero controlla con tech_page_audit gli hreflang (codici, x-default, link di ritorno): un errore lì manda gli utenti sulla versione sbagliata.
+5. Chiudi con una tabella per paese (clic, posizione, variazione, lingua delle pagine che compaiono) e le azioni: contenuti da tradurre, hreflang da correggere, mercati su cui investire.
+
+${NON_CONFIGURATA}
+
+${REGOLE}`);
+    },
+  );
 }

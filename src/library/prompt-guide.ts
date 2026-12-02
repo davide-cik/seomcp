@@ -19,6 +19,8 @@ export const PROMPT_GUIDE: PromptCategory[] = [
     intro: 'Cosa sta succedendo al sito: andamento, cali, conversioni, confronto tra motori e domande degli utenti.',
     prompt: [
       { nome: 'calo-traffico', titolo: 'Perché sto perdendo traffico?', serve: 'Search Console', chiedi: 'Perché il sito ha perso clic nelle ultime 4 settimane? Dimmi quali pagine e la causa più probabile.' },
+      { nome: 'brand-e-non-brand', titolo: 'Quanto dipendo dal brand?', serve: 'Search Console', chiedi: 'Quanta parte del traffico da Google viene da chi cerca già il mio brand, e dove posso crescere con chi non mi conosce?' },
+      { nome: 'mercati-esteri', titolo: 'Come vado all\u2019estero?', serve: 'Search Console', chiedi: 'Come va il sito in Svizzera, Germania e Austria rispetto all\'Italia?' },
       { nome: 'report-mensile', titolo: 'Report mensile per il cliente', serve: 'Search Console, Analytics', chiedi: 'Preparami il report del mese scorso per il cliente, comprensibile per chi non fa SEO.' },
       { nome: 'traffico-che-non-converte', titolo: 'Traffico che non converte', serve: 'Search Console, Analytics', chiedi: 'Quali pagine ricevono molti clic da Google ma convertono poco, e perché?' },
       { nome: 'google-vs-bing', titolo: 'Google e Bing a confronto', serve: 'Search Console, Bing', chiedi: 'Dove vado bene su Google e male su Bing, e il contrario?' },
@@ -30,6 +32,7 @@ export const PROMPT_GUIDE: PromptCategory[] = [
     titolo: 'Migliorare i risultati',
     intro: 'Dove si guadagna di più con meno lavoro: posizioni, CTR, contenuti in concorrenza, velocità e nuovi contenuti.',
     prompt: [
+      { nome: 'ricerca-visiva', titolo: 'Mi trovano con Google Lens?', serve: 'Search Console', chiedi: 'Quanto traffico mi arriva da Google Lens e dalla ricerca per immagini, e come miglioro le immagini?' },
       { nome: 'opportunita-distanza-di-tiro', titolo: 'Opportunità a distanza di tiro', serve: 'Search Console', chiedi: 'Quali pagine sono quasi in prima pagina e cosa aggiungo a ciascuna per salire?' },
       { nome: 'title-description-ctr', titolo: 'Title e description che non convincono', serve: 'Search Console', chiedi: 'Quali pagine hanno un CTR troppo basso per la loro posizione? Riscrivimi title e description.' },
       { nome: 'cannibalizzazione', titolo: 'Pagine in concorrenza tra loro', serve: 'Search Console', chiedi: 'Ci sono query per cui più pagine del sito si fanno concorrenza?' },
@@ -57,6 +60,7 @@ export const PROMPT_GUIDE: PromptCategory[] = [
     titolo: 'Controlli e correzioni',
     intro: 'Verifiche tecniche con la lista delle correzioni pronta: prima di pubblicare, dopo una migrazione, quando qualcosa non torna.',
     prompt: [
+      { nome: 'ultime-ore', titolo: 'Com\u2019è andata nelle ultime ore?', serve: 'Search Console', chiedi: 'Com\'è andato il traffico da Google nelle ultime ore rispetto a ieri?' },
       { nome: 'audit-tecnico', titolo: 'Audit tecnico del sito', serve: 'nessuna credenziale', chiedi: 'Fai un audit tecnico del sito e dimmi le cinque correzioni più urgenti.' },
       { nome: 'correggi-dati-strutturati', titolo: 'Correggi i miei dati strutturati', serve: 'nessuna credenziale', chiedi: 'Valida i dati strutturati di questa pagina e dammi il JSON-LD corretto.' },
       { nome: 'controllo-migrazione', titolo: 'Controllo dopo una migrazione', serve: 'Search Console', chiedi: 'Ho appena migrato il sito: controlla redirect, canonical, sitemap e indicizzazione delle pagine principali.' },

@@ -626,6 +626,16 @@ PROMPT_AREAS = [
          [("sito", "la proprietà Search Console, facoltativa"), ("giorni", "il periodo, di default 28")],
          ["gsc_compare_periods", "gsc_performance", "gsc_inspect_url", "crux_query"], [GSC],
          "Perché il sito ha perso clic nelle ultime 4 settimane? Dimmi quali pagine e la causa più probabile."),
+        ("brand-e-non-brand", "Quanto dipendo dal brand?",
+         "Divide clic e impressioni tra ricerche con il nome del brand e senza, con la classificazione di Google: quanto pesa ciascuna parte, come cambia sull'anno e dove far crescere il traffico non brand.",
+         [("sito", "la proprietà Search Console, facoltativa"), ("giorni", "il periodo, di default 90"), ("brand", "nome e varianti, solo se la proprietà non è idonea alla classificazione di Google")],
+         ["gsc_performance", "gsc_compare_periods"], [GSC],
+         "Quanta parte del traffico da Google viene da chi cerca già il mio brand, e dove posso crescere con chi non mi conosce?"),
+        ("mercati-esteri", "Come vado all'estero?",
+         "Il traffico da Google in un gruppo di paesi (per esempio DACH o LATAM) a confronto con l'Italia: query, pagine, posizioni, andamento sull'anno e controllo degli hreflang.",
+         [("paesi", "codici ISO a 3 lettere, es. che,deu,aut"), ("sito", "la proprietà Search Console, facoltativa"), ("giorni", "il periodo, di default 90")],
+         ["gsc_performance", "gsc_compare_periods", "tech_page_audit"], [GSC],
+         "Come va il sito in Svizzera, Germania e Austria rispetto all'Italia?"),
         ("report-mensile", "Report mensile per il cliente",
          "Andamento su Google, pagine e query migliori e peggiori, conversioni organiche e tre azioni per il mese successivo, scritto per chi non fa SEO.",
          [("sito", "la proprietà Search Console, facoltativa"), ("mese", "il mese da raccontare, di default gli ultimi 28 giorni")],
@@ -648,6 +658,11 @@ PROMPT_AREAS = [
          "Quali domande fanno le persone che arrivano su questa pagina, e a quali non rispondo?"),
     ]),
     ("migliorare", "Migliorare i risultati", "Dove si guadagna di più con meno lavoro: posizioni, CTR, contenuti in concorrenza, velocità e nuovi contenuti.", [
+        ("ricerca-visiva", "Mi trovano con Google Lens?",
+         "Il traffico dalla ricerca visiva (Google Lens, Cerchia e cerca, immagini caricate) accanto a quello di Google Immagini, con le pagine che funzionano e cosa migliorare nelle immagini.",
+         [("sito", "la proprietà Search Console, facoltativa"), ("giorni", "il periodo, di default 90")],
+         ["gsc_performance", "tech_page_audit", "schema_validate"], [GSC],
+         "Quanto traffico mi arriva da Google Lens e dalla ricerca per immagini, e come miglioro le immagini?"),
         ("opportunita-distanza-di-tiro", "Opportunità a distanza di tiro",
          "Prende le query in posizione 4-20, legge le pagine che si posizionano e propone cosa aggiungere a ciascuna per salire.",
          [("sito", "la proprietà Search Console, facoltativa"), ("giorni", "il periodo, di default 90")],
@@ -717,6 +732,11 @@ PROMPT_AREAS = [
          "Riscrivi la sezione \"Quanto costa\" di questa pagina perché un assistente AI possa citarla."),
     ]),
     ("controlli", "Controlli e correzioni", "Verifiche tecniche con la lista delle correzioni pronta: prima di pubblicare, dopo una migrazione, quando qualcosa non torna.", [
+        ("ultime-ore", "Com'è andata nelle ultime ore?",
+         "I clic e le impressioni da Google ora per ora, confrontati con le stesse ore del giorno e della settimana prima: per controllare subito una pubblicazione, una migrazione, un calo o un picco.",
+         [("sito", "la proprietà Search Console, facoltativa"), ("pagina", "una pagina o sezione da seguire, facoltativa")],
+         ["gsc_performance", "ga_realtime", "cf_errors"], [GSC],
+         "Com'è andato il traffico da Google nelle ultime ore rispetto a ieri?"),
         ("audit-tecnico", "Audit tecnico del sito",
          "Controlla pagina e sito (redirect, indicizzabilità, sitemap, 404, link rotti, prestazioni, dati strutturati) e chiude con una tabella di correzioni in ordine di priorità.",
          [("url", "la pagina da cui partire, di solito la home")],
@@ -805,6 +825,9 @@ def tools_page() -> str:
 # Novità per la pagina /novita/, dalla più recente. Ogni voce: (data, titolo, testo, link, nomi di tool o prompt).
 # Se uno dei nomi è in IN_ARRIVO la voce mostra il badge "in arrivo". Va aggiornata a ogni funzionalità nuova.
 NOVITA = [
+    ("2026-12-02", "Quattro prompt per le novità di Search Console",
+     "«Quanto dipendo dal brand?» divide il traffico tra chi cerca già il marchio e chi no. «Mi trovano con Google Lens?» misura la ricerca visiva. «Com'è andata nelle ultime ore?» legge i dati ora per ora. «Come vado all'estero?» mette a confronto un gruppo di paesi con l'Italia.",
+     [("/prompt/#brand-e-non-brand", "I nuovi prompt")], []),
     ("2026-12-02", "Brand e non brand, Google Lens e dati orari da Search Console",
      "Le novità dell'API di Search Console: le ricerche con il nome del brand separate dalle altre secondo la classificazione di Google, il traffico da Google Lens e Cerchia e cerca, più paesi o dispositivi in una sola richiesta e i dati delle ultime ore. "
      "I clic da AI Overviews e AI Mode, arrivati il 1° dicembre nel report Generative AI di Search Console, non sono ancora nell'API: seomcp lo dice e indica dove guardarli.",
