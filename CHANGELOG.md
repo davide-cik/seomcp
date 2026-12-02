@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.77 — 2026-12-02
+
+- 0.1.76 pubblicata su npm: versione aggiornata su sito e SEO Audit.
+
 ## 0.1.76 — 2026-12-02
 
 - **Cinque prompt**: `pagina-non-indicizzata` (perché una pagina non è su Google: ispezione URL, noindex, canonical, sitemap, link interni, confronto con Bing), `controllo-pre-pubblicazione` (tecnico, dati strutturati, GEO e risposta alla domanda principale prima del lancio), `contenuti-da-aggiornare` (pagine invecchiate che perdono traffico sull'anno), `salute-su-bing` (scansione, indice, URL chiave e link in entrata su Bing) ed `errori-da-sistemare` (404 e 5xx dei visitatori veri con i redirect 301 da creare). 30 prompt.
