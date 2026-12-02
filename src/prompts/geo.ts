@@ -221,4 +221,28 @@ Se Search Console non è configurato, chiama seomcp_status, dillo in una riga e 
 
 ${REGOLE}`),
   );
+
+  server.registerPrompt(
+    'controllo-pre-pubblicazione',
+    {
+      title: 'Prima di pubblicare',
+      description: 'Il controllo completo di una pagina prima di pubblicarla o subito dopo: tecnica, dati strutturati, leggibilità per i motori AI e risposta alla domanda principale, con le correzioni da fare prima del lancio.',
+      argsSchema: {
+        url: z.string().describe('La pagina, anche in anteprima se è raggiungibile da internet'),
+        domanda: z.string().optional().describe('La domanda principale a cui la pagina deve rispondere, es. "quanto costa un impianto fotovoltaico"'),
+      },
+    },
+    ({ url, domanda }) =>
+      text(`Controlla ${url} prima del lancio.
+
+1. Con tech_page_audit: risposta 200 senza redirect inutili, indicizzabile (niente noindex dimenticato da un ambiente di prova), canonical verso sé stessa, title tra 30 e 60 caratteri, description tra 70 e 160, un solo H1 e titoli in ordine, immagini con testo alternativo e dimensioni, Open Graph per la condivisione, hreflang se il sito è multilingua.
+2. Con schema_validate: dati strutturati validi e adatti al tipo di pagina (Article, Product, LocalBusiness, FAQPage…), con i campi richiesti da Google e coerenti con il testo.
+3. Con geo_page_metrics: risposta in apertura, sezioni con titoli chiari, dati e fonti, autore e data, leggibilità per i motori AI.
+4. ${domanda ? `Con aeo_answer_check e la domanda "${domanda}": la pagina risponde subito, nella forma giusta per quel tipo di domanda?` : "Chiedi all'utente la domanda principale a cui la pagina deve rispondere e verificala con aeo_answer_check."}
+5. Chiudi con una checklist divisa in "da correggere prima di pubblicare" (blocca il lancio) e "da migliorare dopo", con il testo o il codice pronto per ogni correzione.
+
+Se la pagina non è raggiungibile (per esempio un'anteprima protetta da password), dillo e chiedi l'HTML o il JSON-LD da incollare: schema_validate accetta anche il codice incollato.
+
+${REGOLE}`),
+  );
 }

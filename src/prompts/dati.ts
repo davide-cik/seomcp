@@ -351,4 +351,95 @@ ${NON_CONFIGURATA}
 ${REGOLE}`);
     },
   );
+
+  server.registerPrompt(
+    'pagina-non-indicizzata',
+    {
+      title: 'Perché questa pagina non è su Google?',
+      description: 'Trova perché una pagina non compare su Google (e su Bing): stato di indicizzazione, canonical scelto, robots.txt e noindex, sitemap, link interni e risposta del server, con la causa più probabile e cosa fare.',
+      argsSchema: { url: z.string().describe('La pagina che non compare, es. https://www.esempio.it/servizi/'), sito },
+    },
+    ({ url, sito: s }) =>
+      text(`Scopri perché ${url} non compare su Google${s ? ` (proprietà ${s})` : ''}.
+
+1. Con gsc_inspect_url leggi lo stato secondo Google: indicizzata o no e perché (copertura), ultima scansione, canonical dichiarato e canonical scelto da Google, blocco da robots.txt, eventuale noindex.
+2. Con tech_page_audit controlla la pagina com'è oggi: catena di redirect e risposta finale, meta robots e X-Robots-Tag, canonical, title, contenuto (poche parole o pagina quasi vuota), hreflang.
+3. Con gsc_list_sitemaps verifica che le sitemap siano lette senza errori, e con tech_site_check che la pagina sia nella sitemap e raggiungibile con link interni (una pagina orfana viene scoperta tardi o mai).
+4. Se Bing è configurato, con bing_url_info confronta: Bing la conosce? Quando l'ha scansionata e con quale risposta? Se la vede Bing e non Google, il problema è più probabilmente di qualità o di duplicazione che tecnico.
+5. Chiudi con la causa più probabile e la prova che la sostiene, poi i passi da fare in ordine (per esempio: togliere il noindex, correggere il canonical, aggiungere la pagina alla sitemap e linkarla da pagine forti, migliorare un contenuto troppo simile a un altro) e quando ricontrollare. Ricorda che la richiesta di indicizzazione si fa dall'interfaccia di Search Console: seomcp è in sola lettura.
+
+${NON_CONFIGURATA}
+
+${REGOLE}`),
+  );
+
+  server.registerPrompt(
+    'contenuti-da-aggiornare',
+    {
+      title: 'Contenuti da aggiornare',
+      description: 'Trova le pagine che perdono traffico rispetto all’anno prima e sono invecchiate (date, dati, fonti), e propone cosa aggiornare pagina per pagina, a partire da quelle che valgono di più.',
+      argsSchema: { sito, sezione: z.string().optional().describe('Limita a una sezione, es. /blog/') },
+    },
+    ({ sito: s, sezione }) =>
+      text(`Trova i contenuti da aggiornare${s ? ` della proprietà ${s}` : ''}${sezione ? ` nella sezione ${sezione}` : ''}.
+
+1. Con gsc_compare_periods (ultimi 90 giorni contro lo stesso periodo dell'anno prima, compareTo "yearAgo", dimensions ["page"]${sezione ? `, filtro page contains "${sezione}"` : ''}) prendi le pagine che hanno perso più clic. Escludi quelle che calano per stagionalità evidente o perché il tema non interessa più (impressioni crollate su tutto il sito per quelle query).
+2. Per le 8 pagine che perdono di più, con geo_page_metrics leggi la freschezza (data di pubblicazione e di aggiornamento), i dati numerici e le fonti citate, l'autore.
+3. Con gsc_performance (filtro sulla pagina, dimensions ["query"]) guarda le query principali di ciascuna: sono ancora quelle per cui la pagina è scritta? Ci sono domande nuove a cui non risponde?
+4. Per le 3 pagine con più potenziale leggi il testo con geo_page_sections e indica cosa aggiornare: dati e anni superati, sezioni da aggiungere per le query nuove, fonti da rinnovare, risposta in apertura da riscrivere.
+5. Chiudi con una tabella: pagina, clic persi sull'anno, ultima modifica, cosa aggiornare, priorità. Ricorda che un aggiornamento vero (contenuto nuovo e data aggiornata nei dati strutturati) vale più di una data cambiata senza modifiche.
+
+${NON_CONFIGURATA}
+
+${REGOLE}`),
+  );
+
+  server.registerPrompt(
+    'salute-su-bing',
+    {
+      title: 'Come mi vede Bing?',
+      description: 'Scansione e indice secondo Bing, URL con problemi, stato delle pagine chiave e link in entrata: Bing alimenta anche Copilot e altri assistenti AI.',
+      argsSchema: {
+        sito: z.string().optional().describe('Sito come registrato in Bing Webmaster Tools, es. https://www.esempio.it/. Se omesso usa quello predefinito.'),
+        pagine: z.string().optional().describe('Le pagine più importanti, separate da virgola'),
+      },
+    },
+    ({ sito: s, pagine }) =>
+      text(`Fai un controllo di salute del sito${s ? ` ${s}` : ''} su Bing.
+
+1. Con bing_crawl (ultimi 30 giorni) leggi l'andamento: pagine scansionate e pagine nell'indice (crescono o calano?), risposte 4xx e 5xx, blocchi di robots.txt. Poi gli URL con problemi, a partire da quelli con più link interni, e in particolare gli ImportantUrlBlockedByRobotsTxt.
+2. Con bing_url_info controlla le pagine chiave${pagine ? ` (${pagine})` : ' (la home e le 3-5 pagine più importanti: chiedile all\'utente se non le conosci)'}: Bing le conosce, quando le ha scansionate, con quale risposta?
+3. Con bing_inbound_links guarda i link in entrata: pagine più linkate, domini di provenienza, testi dei link. È una fotografia attuale e l'API a volte restituisce elenchi vuoti: non leggerlo come "zero link".
+4. Con bing_query_stats o bing_page_stats verifica se i problemi di scansione si vedono anche nel traffico.
+5. Chiudi con una tabella dei problemi (cosa, quanti URL, impatto, correzione) e le azioni in ordine. Ricorda che Bing conta anche per le AI: Copilot e altri assistenti si appoggiano al suo indice.
+
+${NON_CONFIGURATA}
+
+${REGOLE}`),
+  );
+
+  server.registerPrompt(
+    'errori-da-sistemare',
+    {
+      title: 'Errori 404 e 5xx da sistemare',
+      description: 'Gli errori che vedono i visitatori veri (Cloudflare), separati dai tentativi dei bot, con gli URL che avevano traffico da Google e i redirect 301 da creare.',
+      argsSchema: {
+        url: z.string().describe('Il sito, es. https://www.esempio.it'),
+        giorni: z.string().optional().describe('Periodo in giorni, fino a 28, default 28'),
+      },
+    },
+    ({ url, giorni: g }) =>
+      text(`Trova e sistema gli errori di ${url}.
+
+1. Con cf_errors (ultimi ${g ?? '28'} giorni) prendi le pagine che rispondono 404 o 5xx ai visitatori. Separa i tentativi dei bot e degli scanner (wp-login.php, .env, xmlrpc.php, percorsi casuali) dagli URL veri: solo questi vanno corretti.
+2. Per gli URL 404 veri, con gsc_performance (dimensions ["page"]) controlla quali ricevevano clic o impressioni da Google: hanno la priorità, perché lì si perde traffico.
+3. Per ciascuno trova la destinazione giusta: la pagina che ha preso il suo posto (stesso tema, URL simile) o la categoria che lo contiene. Verifica con tech_page_audit che la destinazione risponda 200, senza catene di redirect.
+4. Per gli errori 5xx indica le pagine e quando succedono: sono un problema del server, da segnalare a chi lo gestisce.
+5. Con tech_site_check controlla se ci sono link interni che puntano agli URL rotti: vanno corretti alla fonte.
+6. Chiudi con l'elenco dei redirect 301 pronti da copiare (vecchio URL → nuovo URL), le correzioni dei link interni e gli errori 5xx da segnalare.
+
+Se Cloudflare non è configurato, usa tech_site_check (pagina 404 e link interni rotti) e gsc_inspect_url sulle pagine sospette, e spiega che senza Cloudflare non si vedono gli errori dei visitatori veri.
+
+${REGOLE}`),
+  );
 }

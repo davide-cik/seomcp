@@ -33,6 +33,7 @@ export const PROMPT_GUIDE: PromptCategory[] = [
     intro: 'Dove si guadagna di più con meno lavoro: posizioni, CTR, contenuti in concorrenza, velocità e nuovi contenuti.',
     prompt: [
       { nome: 'ricerca-visiva', titolo: 'Mi trovano con Google Lens?', serve: 'Search Console', chiedi: 'Quanto traffico mi arriva da Google Lens e dalla ricerca per immagini, e come miglioro le immagini?' },
+      { nome: 'contenuti-da-aggiornare', titolo: 'Contenuti da aggiornare', serve: 'Search Console', chiedi: 'Quali pagine perdono traffico rispetto all\'anno scorso perché sono invecchiate, e cosa aggiorno in ciascuna?' },
       { nome: 'opportunita-distanza-di-tiro', titolo: 'Opportunità a distanza di tiro', serve: 'Search Console', chiedi: 'Quali pagine sono quasi in prima pagina e cosa aggiungo a ciascuna per salire?' },
       { nome: 'title-description-ctr', titolo: 'Title e description che non convincono', serve: 'Search Console', chiedi: 'Quali pagine hanno un CTR troppo basso per la loro posizione? Riscrivimi title e description.' },
       { nome: 'cannibalizzazione', titolo: 'Pagine in concorrenza tra loro', serve: 'Search Console', chiedi: 'Ci sono query per cui più pagine del sito si fanno concorrenza?' },
@@ -60,6 +61,10 @@ export const PROMPT_GUIDE: PromptCategory[] = [
     titolo: 'Controlli e correzioni',
     intro: 'Verifiche tecniche con la lista delle correzioni pronta: prima di pubblicare, dopo una migrazione, quando qualcosa non torna.',
     prompt: [
+      { nome: 'pagina-non-indicizzata', titolo: 'Perché questa pagina non è su Google?', serve: 'Search Console (più Bing, facoltativo)', chiedi: 'Perché questa pagina non compare su Google e cosa devo fare?' },
+      { nome: 'controllo-pre-pubblicazione', titolo: 'Prima di pubblicare', serve: 'nessuna credenziale', chiedi: 'Controlla questa pagina prima che la pubblichi: cosa devo correggere?' },
+      { nome: 'errori-da-sistemare', titolo: 'Errori 404 e 5xx da sistemare', serve: 'Cloudflare (più Search Console)', chiedi: 'Quali pagine danno errore ai visitatori e quali redirect devo creare?' },
+      { nome: 'salute-su-bing', titolo: 'Come mi vede Bing?', serve: 'Bing', chiedi: 'Bing scansiona e indicizza bene il mio sito? Ci sono pagine importanti con problemi?' },
       { nome: 'ultime-ore', titolo: 'Com\u2019è andata nelle ultime ore?', serve: 'Search Console', chiedi: 'Com\'è andato il traffico da Google nelle ultime ore rispetto a ieri?' },
       { nome: 'audit-tecnico', titolo: 'Audit tecnico del sito', serve: 'nessuna credenziale', chiedi: 'Fai un audit tecnico del sito e dimmi le cinque correzioni più urgenti.' },
       { nome: 'correggi-dati-strutturati', titolo: 'Correggi i miei dati strutturati', serve: 'nessuna credenziale', chiedi: 'Valida i dati strutturati di questa pagina e dammi il JSON-LD corretto.' },

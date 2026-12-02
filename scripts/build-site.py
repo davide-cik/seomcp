@@ -664,6 +664,11 @@ PROMPT_AREAS = [
          [("sito", "la proprietà Search Console, facoltativa"), ("giorni", "il periodo, di default 90")],
          ["gsc_performance", "tech_page_audit", "schema_validate"], [GSC],
          "Quanto traffico mi arriva da Google Lens e dalla ricerca per immagini, e come miglioro le immagini?"),
+        ("contenuti-da-aggiornare", "Contenuti da aggiornare",
+         "Trova le pagine che perdono traffico rispetto all'anno prima e sono invecchiate (date, dati, fonti), e propone cosa aggiornare pagina per pagina, a partire da quelle che valgono di più.",
+         [("sito", "la proprietà Search Console, facoltativa"), ("sezione", "una sezione del sito, es. /blog/, facoltativa")],
+         ["gsc_compare_periods", "geo_page_metrics", "gsc_performance", "geo_page_sections"], [GSC],
+         "Quali pagine perdono traffico rispetto all'anno scorso perché sono invecchiate, e cosa aggiorno in ciascuna?"),
         ("opportunita-distanza-di-tiro", "Opportunità a distanza di tiro",
          "Prende le query in posizione 4-20, legge le pagine che si posizionano e propone cosa aggiungere a ciascuna per salire.",
          [("sito", "la proprietà Search Console, facoltativa"), ("giorni", "il periodo, di default 90")],
@@ -733,6 +738,26 @@ PROMPT_AREAS = [
          "Riscrivi la sezione \"Quanto costa\" di questa pagina perché un assistente AI possa citarla."),
     ]),
     ("controlli", "Controlli e correzioni", "Verifiche tecniche con la lista delle correzioni pronta: prima di pubblicare, dopo una migrazione, quando qualcosa non torna.", [
+        ("pagina-non-indicizzata", "Perché questa pagina non è su Google?",
+         "Stato di indicizzazione, canonical scelto da Google, robots.txt e noindex, sitemap, link interni e risposta del server, con la causa più probabile e cosa fare. Con Bing confronta anche il suo indice.",
+         [("url", "la pagina che non compare"), ("sito", "la proprietà Search Console, facoltativa")],
+         ["gsc_inspect_url", "tech_page_audit", "gsc_list_sitemaps", "tech_site_check", "bing_url_info"], [GSC],
+         "Perché questa pagina non compare su Google e cosa devo fare?"),
+        ("controllo-pre-pubblicazione", "Prima di pubblicare",
+         "Il controllo completo di una pagina prima del lancio: tecnica, dati strutturati, leggibilità per i motori AI e risposta alla domanda principale, con le correzioni divise tra bloccanti e da fare dopo.",
+         [("url", "la pagina, anche in anteprima se raggiungibile"), ("domanda", "la domanda principale, facoltativa")],
+         ["tech_page_audit", "schema_validate", "geo_page_metrics", "aeo_answer_check"], None,
+         "Controlla questa pagina prima che la pubblichi: cosa devo correggere?"),
+        ("errori-da-sistemare", "Errori 404 e 5xx da sistemare",
+         "Gli errori che vedono i visitatori veri, separati dai tentativi dei bot, con gli URL che avevano traffico da Google e i redirect 301 pronti da copiare.",
+         [("url", "il sito"), ("giorni", "il periodo, fino a 28, di default 28")],
+         ["cf_errors", "gsc_performance", "tech_page_audit", "tech_site_check"], [CF],
+         "Quali pagine danno errore ai visitatori e quali redirect devo creare?"),
+        ("salute-su-bing", "Come mi vede Bing?",
+         "Scansione e indice secondo Bing, URL con problemi, stato delle pagine chiave e link in entrata: Bing alimenta anche Copilot e altri assistenti AI.",
+         [("sito", "il sito in Bing Webmaster Tools, facoltativo"), ("pagine", "le pagine più importanti, facoltative")],
+         ["bing_crawl", "bing_url_info", "bing_inbound_links", "bing_page_stats"], [BING],
+         "Bing scansiona e indicizza bene il mio sito? Ci sono pagine importanti con problemi?"),
         ("ultime-ore", "Com'è andata nelle ultime ore?",
          "I clic e le impressioni da Google ora per ora, confrontati con le stesse ore del giorno e della settimana prima: per controllare subito una pubblicazione, una migrazione, un calo o un picco.",
          [("sito", "la proprietà Search Console, facoltativa"), ("pagina", "una pagina o sezione da seguire, facoltativa")],
@@ -826,6 +851,9 @@ def tools_page() -> str:
 # Novità per la pagina /novita/, dalla più recente. Ogni voce: (data, titolo, testo, link, nomi di tool o prompt).
 # Se uno dei nomi è in IN_ARRIVO la voce mostra il badge "in arrivo". Va aggiornata a ogni funzionalità nuova.
 NOVITA = [
+    ("2026-12-02", "Cinque prompt per i casi di tutti i giorni",
+     "«Perché questa pagina non è su Google?» trova la causa e cosa fare. «Prima di pubblicare» controlla una pagina nuova da cima a fondo. «Contenuti da aggiornare» trova le pagine invecchiate che perdono traffico. «Come mi vede Bing?» controlla scansione, indice e link. «Errori 404 e 5xx da sistemare» prepara i redirect da creare.",
+     [("/prompt/#pagina-non-indicizzata", "I nuovi prompt")], []),
     ("2026-12-02", "PageSpeed aggiornato a Lighthouse 13, Analytics più trasparente",
      "Con Lighthouse 13 Google ha sostituito molti controlli di velocità con gli «insight»: psi_analyze ora li legge, con il risparmio per metrica (FCP, LCP, INP, CLS), e le correzioni più importanti tornano nell'elenco. Dai report di Analytics arrivano anche gli avvisi quando i dati sono troncati, campionati o raggruppati in «(other)».",
      [("/core-web-vitals/", "Core Web Vitals"), ("/google-analytics/", "Google Analytics 4")], []),
@@ -1182,6 +1210,10 @@ def prompts_page() -> str:
             args_html = ", ".join(f"<code>{a}</code> ({html.escape(d)})" for a, d in args)
             cred_html = (" + ".join(f'<a href="/credenziali/#{c[1]}">{html.escape(c[0])}</a>' for c in cred) if cred
                          else '<a href="/credenziali/#senza-credenziali">nessuna</a>')
+            if pname == "errori-da-sistemare":
+                cred_html += ' (con <a href="/credenziali/#search-console">Search Console</a> sa quali URL avevano traffico; senza Cloudflare usa i controlli tecnici)'
+            if pname == "pagina-non-indicizzata":
+                cred_html += ' (con <a href="/credenziali/#bing">Bing</a> confronta anche il suo indice)'
             if pname == "ottimizza-risposte":
                 cred_html += ' (senza, controlla con <code>aeo_answer_check</code> le domande che indichi tu)'
             if pname == "traffico-dalle-ai":
