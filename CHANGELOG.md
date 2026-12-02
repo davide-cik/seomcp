@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.68 — 2026-12-02
+
+- 0.1.67 pubblicata su npm: versione aggiornata su sito e SEO Audit.
+
 ## 0.1.67 — 2026-12-02
 
 - **Search Console, novità dell'API (16 novembre 2026)** in `gsc_performance` e `gsc_compare_periods`: dimensione e filtro `brandedClassification` (ricerche con il brand e senza, secondo Google; solo proprietà idonee, dati dal 21 febbraio 2026), `searchType: webMultimodal` (Google Lens, Cerchia e cerca, immagini caricate), `countries` e `devices` per più paesi o dispositivi in una richiesta (`filterLists`); in `gsc_performance` anche `dataState` e la dimensione `hour` per le ultime ore, con i metadati sui dati ancora parziali. Controlli sui vincoli dell'API con messaggi chiari.
